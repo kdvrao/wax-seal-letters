@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-look="hybrid">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{config.name}} | {{looks.hybrid.label}}</title>
+  </head>
+  <body>
+    <header class="masthead">
+      <p class="mark">{{config.name}}</p>
+    </header>
+    <main class="plate" id="plate">
+      <section class="sec hero" data-testid="section-hero">
+        <h1>{{copy.hero.headline}}</h1>
+        <p class="lede">{{copy.hero.intro}}</p>
+        <figure class="fig" data-scene="hero"></figure>
+      </section>
+
+      <section class="sec how" data-testid="section-how">
+        <h2>{{copy.how.title}}</h2>
+        <ol class="steps">
+          <li class="step" data-testid="step">
+            <figure class="fig" data-scene="write"></figure>
+            <div class="step-text"><h3>{{copy.how.steps.0.title}}</h3><p>{{copy.how.steps.0.text}}</p></div>
+          </li>
+          <li class="step" data-testid="step">
+            <figure class="fig" data-scene="seal"></figure>
+            <div class="step-text"><h3>{{copy.how.steps.1.title}}</h3><p>{{copy.how.steps.1.text}}</p></div>
+          </li>
+          <li class="step" data-testid="step">
+            <figure class="fig" data-scene="send"></figure>
+            <div class="step-text"><h3>{{copy.how.steps.2.title}}</h3><p>{{copy.how.steps.2.text}}</p></div>
+          </li>
+          <li class="step" data-testid="step">
+            <figure class="fig" data-scene="tapStep"></figure>
+            <div class="step-text"><h3>{{copy.how.steps.3.title}}</h3><p>{{copy.how.steps.3.text}}</p></div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="sec tap" data-testid="section-tap">
+        <h2>{{copy.tap.title}}</h2>
+        <p class="tap-text">{{copy.tap.text}}</p>
+        <div class="tap-demo" data-testid="tap-demo" data-state="idle">
+          <figure class="fig" data-scene="tap">
+            <p class="screen-text" data-testid="tap-result" hidden>{{copy.tap.result}}</p>
+          </figure>
+          <p class="demo-label" data-testid="demo-label">{{copy.tap.demoLabel}}</p>
+          <div class="demo-buttons">
+            <button type="button" class="btn" data-testid="tap-demo-trigger">{{copy.tap.button}}</button>
+            <button type="button" class="btn ghost" data-testid="tap-demo-reset">{{copy.tap.reset}}</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec opens" data-testid="section-opens">
+        <h2>{{copy.opens.title}}</h2>
+        <p class="opens-text">{{copy.opens.text}}</p>
+        <div class="letter-wrap">
+          <span class="crop tl" aria-hidden="true"></span>
+          <span class="crop tr" aria-hidden="true"></span>
+          <span class="crop bl" aria-hidden="true"></span>
+          <span class="crop br" aria-hidden="true"></span>
+          <div class="letter-host" data-testid="letter"></div>
+        </div>
+        <p class="example-label" data-testid="example-label">{{copy.opens.exampleLabel}}</p>
+        <p class="hint">{{copy.opens.hint}}</p>
+        <button type="button" class="btn ghost flip" data-testid="letter-flip">{{copy.opens.flipButton}}</button>
+      </section>
+
+      <section class="sec uses" data-testid="section-uses">
+        <h2>{{copy.uses.title}}</h2>
+        <div class="uses-grid">
+          <article class="use" data-testid="use">
+            <figure class="fig" data-scene="rings"></figure>
+            <h3>{{copy.uses.items.0.title}}</h3>
+            <p>{{copy.uses.items.0.text}}</p>
+          </article>
+          <article class="use" data-testid="use">
+            <figure class="fig" data-scene="note"></figure>
+            <h3>{{copy.uses.items.1.title}}</h3>
+            <p>{{copy.uses.items.1.text}}</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="sec contact" data-testid="section-contact">
+        <h2>{{copy.contact.title}}</h2>
+        <p class="contact-text">{{copy.contact.text}}</p>
+        <p class="contact-links">
+          <a data-testid="contact-email" href="{{config.emailHref}}">{{copy.contact.emailLabel}}</a>
+          <a data-testid="contact-instagram" href="{{config.instagramUrl}}">{{copy.contact.instagramLabel}}</a>
+        </p>
+        <figure class="fig" data-scene="contact"></figure>
+      </section>
+    </main>
+    <footer class="colophon">
+      <p>{{config.name}}</p>
+    </footer>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

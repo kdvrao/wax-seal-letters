@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" data-look="ink">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{config.name}} | {{looks.ink.label}}</title>
+  </head>
+  <body>
+    <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <filter id="rough" x="-3%" y="-3%" width="106%" height="106%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.02 0.028" numOctaves="2" seed="7" result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
+    <header class="top">
+      <p class="name">{{config.name}}</p>
+    </header>
+    <main>
+      <section data-testid="section-hero" class="hero">
+        <div class="hero-text">
+          <h1>{{copy.hero.headline}}</h1>
+          <p class="lede">{{copy.hero.intro}}</p>
+        </div>
+        <figure class="art hero-envelope"><svg data-art="heroEnvelope" aria-hidden="true" focusable="false"></svg></figure>
+        <figure class="art hero-nib"><svg data-art="heroNib" aria-hidden="true" focusable="false"></svg></figure>
+      </section>
+
+      <section data-testid="section-how" class="how">
+        <div class="sec-head" data-reveal><h2>{{copy.how.title}}</h2></div>
+        <ol class="steps">
+          <li data-testid="step" class="step step-write">
+            <figure class="art"><svg data-art="stepWrite" aria-hidden="true" focusable="false"></svg></figure>
+            <div class="step-text" data-reveal><h3>{{copy.how.steps.0.title}}</h3><p>{{copy.how.steps.0.text}}</p></div>
+          </li>
+          <li data-testid="step" class="step step-seal">
+            <figure class="art"><svg data-art="stepSeal" aria-hidden="true" focusable="false"></svg></figure>
+            <div class="step-text" data-reveal><h3>{{copy.how.steps.1.title}}</h3><p>{{copy.how.steps.1.text}}</p></div>
+          </li>
+          <li data-testid="step" class="step step-send">
+            <figure class="art"><svg data-art="stepSend" aria-hidden="true" focusable="false"></svg></figure>
+            <div class="step-text" data-reveal><h3>{{copy.how.steps.2.title}}</h3><p>{{copy.how.steps.2.text}}</p></div>
+          </li>
+          <li data-testid="step" class="step step-tap">
+            <figure class="art"><svg data-art="stepTap" aria-hidden="true" focusable="false"></svg></figure>
+            <div class="step-text" data-reveal><h3>{{copy.how.steps.3.title}}</h3><p>{{copy.how.steps.3.text}}</p></div>
+          </li>
+        </ol>
+      </section>
+
+      <section data-testid="section-tap" class="tap">
+        <div class="tap-head" data-reveal>
+          <h2>{{copy.tap.title}}</h2>
+          <p>{{copy.tap.text}}</p>
+        </div>
+        <div data-testid="tap-demo" data-state="idle" class="demo">
+          <div class="stage">
+            <figure class="art stage-seal"><svg data-art="tapSeal" aria-hidden="true" focusable="false"></svg></figure>
+            <figure class="art stage-arcs"><svg data-art="tapArcs" aria-hidden="true" focusable="false"></svg></figure>
+            <div class="stage-phone">
+              <figure class="art"><svg data-art="tapPhone" aria-hidden="true" focusable="false"></svg></figure>
+              <div class="screen" aria-hidden="false">
+                <figure class="art screen-art"><svg data-art="tapOpened" data-manual aria-hidden="true" focusable="false"></svg></figure>
+                <p data-testid="tap-result" hidden>{{copy.tap.result}}</p>
+              </div>
+            </div>
+          </div>
+          <div class="demo-controls">
+            <p data-testid="demo-label" class="hand">{{copy.tap.demoLabel}}</p>
+            <div class="buttons">
+              <button type="button" class="btn btn-wax" data-testid="tap-demo-trigger">{{copy.tap.button}}</button>
+              <button type="button" class="btn" data-testid="tap-demo-reset">{{copy.tap.reset}}</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section data-testid="section-opens" class="opens">
+        <div class="opens-head" data-reveal>
+          <h2>{{copy.opens.title}}</h2>
+          <p>{{copy.opens.text}}</p>
+        </div>
+        <div class="opens-stage">
+          <figure class="art frame"><svg data-art="opensFrame" aria-hidden="true" focusable="false"></svg></figure>
+          <div data-testid="letter" class="letter-host"></div>
+        </div>
+        <div class="opens-after">
+          <p data-testid="example-label" class="hand">{{copy.opens.exampleLabel}}</p>
+          <p class="hand hint">{{copy.opens.hint}}</p>
+          <button type="button" class="btn" data-testid="letter-flip">{{copy.opens.flipButton}}</button>
+        </div>
+      </section>
+
+      <section data-testid="section-uses" class="uses">
+        <div class="sec-head" data-reveal><h2>{{copy.uses.title}}</h2></div>
+        <div class="use-list">
+          <article data-testid="use" class="use use-weddings">
+            <figure class="art"><svg data-art="useRings" aria-hidden="true" focusable="false"></svg></figure>
+            <div class="use-text" data-reveal><h3>{{copy.uses.items.0.title}}</h3><p>{{copy.uses.items.0.text}}</p></div>
+          </article>
+          <article data-testid="use" class="use use-notes">
+            <figure class="art"><svg data-art="useNote" aria-hidden="true" focusable="false"></svg></figure>
+            <div class="use-text" data-reveal><h3>{{copy.uses.items.1.title}}</h3><p>{{copy.uses.items.1.text}}</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section data-testid="section-contact" class="contact">
+        <div class="contact-text" data-reveal>
+          <h2>{{copy.contact.title}}</h2>
+          <p>{{copy.contact.text}}</p>
+          <p class="links">
+            <a data-testid="contact-email" href="{{config.emailHref}}">{{copy.contact.emailLabel}}</a>
+            <a data-testid="contact-instagram" href="{{config.instagramUrl}}">{{copy.contact.instagramLabel}}</a>
+          </p>
+        </div>
+        <figure class="art flourish"><svg data-art="flourish" aria-hidden="true" focusable="false"></svg></figure>
+      </section>
+    </main>
+    <footer>
+      <p>{{config.name}}</p>
+    </footer>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Letter engine test page</title>
+    <style>
+      body { margin: 0; font-family: system-ui, sans-serif; background: #ddd; }
+      .spacer { height: 120vh; display: grid; place-items: center; color: #555; }
+      [data-testid="letter"] { margin: 0 auto; width: min(90vw, 480px); aspect-ratio: 5 / 7; }
+      [data-testid="letter"][data-shape="landscape"] { width: min(90vw, 800px); aspect-ratio: 2 / 1; }
+    </style>
+  </head>
+  <body>
+    <div class="spacer">Scroll down to the letter</div>
+    <main>
+      <div data-testid="letter"></div>
+    </main>
+    <div class="spacer">End of page</div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+node_modules
+dist
+.out
+playwright-report
+test-results
+
+# Local factory and assistant files: kept on this computer, not published
+.factory/
+.claude/
+CLAUDE.md
+GUIDE.md
