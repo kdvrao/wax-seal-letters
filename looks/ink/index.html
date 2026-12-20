@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" data-look="ink">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>[Business name] | Ink</title>
+    <script type="module" crossorigin src="/wax-seal-letters/assets/ink-C10XcItt.js"></script>
+    <link rel="modulepreload" crossorigin href="/wax-seal-letters/assets/tapdemo-BYghXJm3.js">
+    <link rel="stylesheet" crossorigin href="/wax-seal-letters/assets/ink-BPEMj0yG.css">
+    <link rel="stylesheet" crossorigin href="/wax-seal-letters/assets/400-BrhxZP-0.css">
+  </head>
+  <body>
+    <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <filter id="rough" x="-3%" y="-3%" width="106%" height="106%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.02 0.028" numOctaves="2" seed="7" result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
+    <header class="top">
+      <p class="name">[Business name]</p>
+    </header>
+    <main>
+      <section data-testid="section-hero" class="hero">
+        <div class="hero-text">
+          <h1>A letter you can hold, with a seal you can tap.</h1>
+          <p class="lede">We make finished letters sealed with wax. Under the wax sits a small NFC chip. Tap a phone to the seal and a page opens.</p>
+        </div>
+        <figure class="art hero-envelope"><svg data-art="heroEnvelope" aria-hidden="true" focusable="false"></svg></figure>
+        <figure class="art hero-nib"><svg data-art="heroNib" aria-hidden="true" focusable="false"></svg></figure>
+      </section>
+
+      <section data-testid="section-how" class="how">
+        <div class="sec-head" data-reveal><h2>How it works</h2></div>
+        <ol class="steps">
+          <li data-testid="step" class="step step-write">
+            <figure class="art"><svg data-art="stepWrite" aria-hidden="true" focusable="false"></svg></figure>
+            <div class="step-text" data-reveal><h3>Write</h3><p>The note goes on paper, in your words.</p></div>
+          </li>
+          <li data-testid="step" class="step step-seal">
+            <figure class="art"><svg data-art="stepSeal" aria-hidden="true" focusable="false"></svg></figure>
+            <div class="step-text" data-reveal><h3>Seal</h3><p>Wax is poured and pressed with a stamp. The chip sits underneath.</p></div>
+          </li>
+          <li data-testid="step" class="step step-send">
+            <figure class="art"><svg data-art="stepSend" aria-hidden="true" focusable="false"></svg></figure>
+            <div class="step-text" data-reveal><h3>Send</h3><p>The letter travels like any other, by post or by hand.</p></div>
+          </li>
+          <li data-testid="step" class="step step-tap">
+            <figure class="art"><svg data-art="stepTap" aria-hidden="true" focusable="false"></svg></figure>
+            <div class="step-text" data-reveal><h3>Tap</h3><p>The reader holds a phone to the seal. A page opens on the phone.</p></div>
+          </li>
+        </ol>
+      </section>
+
+      <section data-testid="section-tap" class="tap">
+        <div class="tap-head" data-reveal>
+          <h2>Tapping the seal</h2>
+          <p>Holding a phone near the seal wakes the chip. The chip holds a web address, and the phone opens it.</p>
+        </div>
+        <div data-testid="tap-demo" data-state="idle" class="demo">
+          <div class="stage">
+            <figure class="art stage-seal"><svg data-art="tapSeal" aria-hidden="true" focusable="false"></svg></figure>
+            <figure class="art stage-arcs"><svg data-art="tapArcs" aria-hidden="true" focusable="false"></svg></figure>
+            <div class="stage-phone">
+              <figure class="art"><svg data-art="tapPhone" aria-hidden="true" focusable="false"></svg></figure>
+              <div class="screen" aria-hidden="false">
+                <figure class="art screen-art"><svg data-art="tapOpened" data-manual aria-hidden="true" focusable="false"></svg></figure>
+                <p data-testid="tap-result" hidden>Your page opens here.</p>
+              </div>
+            </div>
+          </div>
+          <div class="demo-controls">
+            <p data-testid="demo-label" class="hand">Demonstration only. This is a simulated tap, not a real chip.</p>
+            <div class="buttons">
+              <button type="button" class="btn btn-wax" data-testid="tap-demo-trigger">Tap the seal</button>
+              <button type="button" class="btn" data-testid="tap-demo-reset">Try again</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section data-testid="section-opens" class="opens">
+        <div class="opens-head" data-reveal>
+          <h2>What opens</h2>
+          <p>It can be a page you already made. Or it can be a short note, shown as a letter you can turn over and look at from every side.</p>
+        </div>
+        <div class="opens-stage">
+          <figure class="art frame"><svg data-art="opensFrame" aria-hidden="true" focusable="false"></svg></figure>
+          <div data-testid="letter" class="letter-host"></div>
+        </div>
+        <div class="opens-after">
+          <p data-testid="example-label" class="hand">Example letter. The words are invented for this demonstration.</p>
+          <p class="hand hint">Drag to turn it. The arrow keys work too. Space turns it over.</p>
+          <button type="button" class="btn" data-testid="letter-flip">Turn it over</button>
+        </div>
+      </section>
+
+      <section data-testid="section-uses" class="uses">
+        <div class="sec-head" data-reveal><h2>Who sends them</h2></div>
+        <div class="use-list">
+          <article data-testid="use" class="use use-weddings">
+            <figure class="art"><svg data-art="useRings" aria-hidden="true" focusable="false"></svg></figure>
+            <div class="use-text" data-reveal><h3>Weddings</h3><p>An invitation, a thank-you, or a note for the day itself. The tap can open the details a guest needs.</p></div>
+          </article>
+          <article data-testid="use" class="use use-notes">
+            <figure class="art"><svg data-art="useNote" aria-hidden="true" focusable="false"></svg></figure>
+            <div class="use-text" data-reveal><h3>Personal notes</h3><p>A note to a friend, a parent or a partner. The seal stays shut until the reader opens it.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section data-testid="section-contact" class="contact">
+        <div class="contact-text" data-reveal>
+          <h2>Get in touch</h2>
+          <p>Ordering is coming later. For now, write to us by email or find us on Instagram.</p>
+          <p class="links">
+            <a data-testid="contact-email" href="mailto:email-goes-here@example.com">Email us</a>
+            <a data-testid="contact-instagram" href="https://www.instagram.com/instagram-handle-here/">Instagram</a>
+          </p>
+        </div>
+        <figure class="art flourish"><svg data-art="flourish" aria-hidden="true" focusable="false"></svg></figure>
+      </section>
+    </main>
+    <footer>
+      <p>[Business name]</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-look="hybrid">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>[Business name] | Hybrid</title>
+    <script type="module" crossorigin src="/wax-seal-letters/assets/hybrid-DTI7tdfI.js"></script>
+    <link rel="modulepreload" crossorigin href="/wax-seal-letters/assets/tapdemo-BYghXJm3.js">
+    <link rel="stylesheet" crossorigin href="/wax-seal-letters/assets/hybrid-Tx3y7ldO.css">
+    <link rel="stylesheet" crossorigin href="/wax-seal-letters/assets/400-BrhxZP-0.css">
+  </head>
+  <body>
+    <header class="masthead">
+      <p class="mark">[Business name]</p>
+    </header>
+    <main class="plate" id="plate">
+      <section class="sec hero" data-testid="section-hero">
+        <h1>A letter you can hold, with a seal you can tap.</h1>
+        <p class="lede">We make finished letters sealed with wax. Under the wax sits a small NFC chip. Tap a phone to the seal and a page opens.</p>
+        <figure class="fig" data-scene="hero"></figure>
+      </section>
+
+      <section class="sec how" data-testid="section-how">
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li class="step" data-testid="step">
+            <figure class="fig" data-scene="write"></figure>
+            <div class="step-text"><h3>Write</h3><p>The note goes on paper, in your words.</p></div>
+          </li>
+          <li class="step" data-testid="step">
+            <figure class="fig" data-scene="seal"></figure>
+            <div class="step-text"><h3>Seal</h3><p>Wax is poured and pressed with a stamp. The chip sits underneath.</p></div>
+          </li>
+          <li class="step" data-testid="step">
+            <figure class="fig" data-scene="send"></figure>
+            <div class="step-text"><h3>Send</h3><p>The letter travels like any other, by post or by hand.</p></div>
+          </li>
+          <li class="step" data-testid="step">
+            <figure class="fig" data-scene="tapStep"></figure>
+            <div class="step-text"><h3>Tap</h3><p>The reader holds a phone to the seal. A page opens on the phone.</p></div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="sec tap" data-testid="section-tap">
+        <h2>Tapping the seal</h2>
+        <p class="tap-text">Holding a phone near the seal wakes the chip. The chip holds a web address, and the phone opens it.</p>
+        <div class="tap-demo" data-testid="tap-demo" data-state="idle">
+          <figure class="fig" data-scene="tap">
+            <p class="screen-text" data-testid="tap-result" hidden>Your page opens here.</p>
+          </figure>
+          <p class="demo-label" data-testid="demo-label">Demonstration only. This is a simulated tap, not a real chip.</p>
+          <div class="demo-buttons">
+            <button type="button" class="btn" data-testid="tap-demo-trigger">Tap the seal</button>
+            <button type="button" class="btn ghost" data-testid="tap-demo-reset">Try again</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec opens" data-testid="section-opens">
+        <h2>What opens</h2>
+        <p class="opens-text">It can be a page you already made. Or it can be a short note, shown as a letter you can turn over and look at from every side.</p>
+        <div class="letter-wrap">
+          <span class="crop tl" aria-hidden="true"></span>
+          <span class="crop tr" aria-hidden="true"></span>
+          <span class="crop bl" aria-hidden="true"></span>
+          <span class="crop br" aria-hidden="true"></span>
+          <div class="letter-host" data-testid="letter"></div>
+        </div>
+        <p class="example-label" data-testid="example-label">Example letter. The words are invented for this demonstration.</p>
+        <p class="hint">Drag to turn it. The arrow keys work too. Space turns it over.</p>
+        <button type="button" class="btn ghost flip" data-testid="letter-flip">Turn it over</button>
+      </section>
+
+      <section class="sec uses" data-testid="section-uses">
+        <h2>Who sends them</h2>
+        <div class="uses-grid">
+          <article class="use" data-testid="use">
+            <figure class="fig" data-scene="rings"></figure>
+            <h3>Weddings</h3>
+            <p>An invitation, a thank-you, or a note for the day itself. The tap can open the details a guest needs.</p>
+          </article>
+          <article class="use" data-testid="use">
+            <figure class="fig" data-scene="note"></figure>
+            <h3>Personal notes</h3>
+            <p>A note to a friend, a parent or a partner. The seal stays shut until the reader opens it.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="sec contact" data-testid="section-contact">
+        <h2>Get in touch</h2>
+        <p class="contact-text">Ordering is coming later. For now, write to us by email or find us on Instagram.</p>
+        <p class="contact-links">
+          <a data-testid="contact-email" href="mailto:email-goes-here@example.com">Email us</a>
+          <a data-testid="contact-instagram" href="https://www.instagram.com/instagram-handle-here/">Instagram</a>
+        </p>
+        <figure class="fig" data-scene="contact"></figure>
+      </section>
+    </main>
+    <footer class="colophon">
+      <p>[Business name]</p>
+    </footer>
+  </body>
+</html>
