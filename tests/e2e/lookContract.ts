@@ -49,6 +49,7 @@ export function runLookContract(id: LookId): void {
       await expect(text(page, 'section-uses')).toContainText(content.uses.title);
       await expect(text(page, 'section-contact')).toContainText(content.contact.title);
       await expect(text(page, 'section-contact')).toContainText(content.contact.text);
+      for (const item of content.contact.needs) await expect(text(page, 'section-contact')).toContainText(item);
       const uses = text(page, 'use');
       await expect(uses).toHaveCount(2);
       for (let i = 0; i < 2; i++) {
@@ -57,7 +58,7 @@ export function runLookContract(id: LookId): void {
       }
     });
 
-    test('contract: step order write, seal, send, tap', async ({ page }) => {
+    test('contract: steps in order, with copy equal to content', async ({ page }) => {
       await page.goto(lookPath(id));
       const steps = text(page, 'step');
       await expect(steps).toHaveCount(4);

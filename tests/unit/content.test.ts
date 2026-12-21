@@ -10,8 +10,8 @@ function strings(v: unknown): string[] {
 const words = (s: string): number => s.trim().split(/\s+/).filter(Boolean).length;
 
 describe('content', () => {
-  it('has four steps in order write, seal, send, tap', () => {
-    expect(content.how.steps.map((s) => s.title.toLowerCase())).toEqual(['write', 'seal', 'send', 'tap']);
+  it('has four steps: your words, their address, we make it, we post it', () => {
+    expect(content.how.steps.map((s) => s.title.toLowerCase())).toEqual(['your words', 'their address', 'we make it', 'we post it']);
   });
   it('has two uses: weddings then notes', () => {
     expect(content.uses.items.map((u) => u.id)).toEqual(['weddings', 'notes']);

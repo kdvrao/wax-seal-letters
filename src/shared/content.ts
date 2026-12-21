@@ -13,7 +13,14 @@ export interface Content {
   tap: { title: string; text: string; demoLabel: string; button: string; reset: string; result: string };
   opens: { title: string; text: string; exampleLabel: string; hint: string; flipButton: string; ariaLabel: string };
   uses: { title: string; items: readonly [Use, Use] };
-  contact: { title: string; text: string; emailLabel: string; instagramLabel: string };
+  contact: {
+    title: string;
+    text: string;
+    needsTitle: string;
+    needs: readonly [string, string, string];
+    emailLabel: string;
+    instagramLabel: string;
+  };
   note: LetterNote;
 }
 
@@ -26,10 +33,10 @@ export const content: Content = {
   how: {
     title: 'How it works',
     steps: [
-      { title: 'Write', text: 'The note goes on paper, in your words.' },
-      { title: 'Seal', text: 'Wax is poured and pressed with a stamp. The chip sits underneath.' },
-      { title: 'Send', text: 'The letter travels like any other, by post or by hand.' },
-      { title: 'Tap', text: 'The reader holds a phone to the seal. A page opens on the phone.' },
+      { title: 'Your words', text: 'Send your note, or a link such as your wedding website.' },
+      { title: 'Their address', text: 'Tell us who it goes to and where. For a wedding, send your guest list.' },
+      { title: 'We make it', text: 'We put your note or link on the chip and seal it in wax.' },
+      { title: 'We post it', text: 'It arrives at their door. They tap the seal and your page opens.' },
     ],
   },
   tap: {
@@ -65,7 +72,13 @@ export const content: Content = {
   },
   contact: {
     title: 'Get in touch',
-    text: 'Ordering is coming later. For now, write to us by email or find us on Instagram.',
+    text: 'Ordering opens later. For now, email us your idea.',
+    needsTitle: 'What we need from you',
+    needs: [
+      'Your note, or your link.',
+      'Each recipient’s name and postal address.',
+      'Any wish for the seal, like an initial.',
+    ],
     emailLabel: 'Email us',
     instagramLabel: 'Instagram',
   },

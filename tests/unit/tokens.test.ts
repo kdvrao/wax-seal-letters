@@ -10,7 +10,7 @@ describe('tokens', () => {
   });
   it('tokenMap has the documented keys', () => {
     const m = tokenMap();
-    expect(m['copy.how.steps.0.title']).toBe('Write');
+    expect(m['copy.how.steps.0.title']).toBe('Your words');
     expect(m['config.emailHref']).toMatch(/^mailto:/);
     expect(m['looks.ink.href']).toMatch(/looks\/ink\/$/);
   });
