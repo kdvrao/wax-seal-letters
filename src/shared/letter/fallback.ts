@@ -17,6 +17,10 @@ const CSS = `
 .letter-fallback .lf-rule{position:absolute;left:0;width:100%;height:0;opacity:.55}
 .letter-fallback .lf-seal{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;display:grid;place-items:center;
   border-radius:50% 46% 52% 48% / 48% 52% 46% 50%;font-weight:700;font-family:Georgia,"Times New Roman",serif;line-height:1}
+.letter-fallback .lf-sheet{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;will-change:transform}
+.letter-fallback .lf-sheet.lf-held{cursor:grabbing}
+.letter-fallback .lf-back{transform:scaleX(-1)}
+.letter-fallback .lf-sheet:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 .letter-fallback button{flex:none;font:inherit;font-size:1rem;min-height:44px;padding:.4rem .9rem;cursor:pointer;
   background:transparent;border:1px solid currentColor;border-radius:3px;color:inherit}
 `;
@@ -24,11 +28,15 @@ const CSS = `
 const BUTTON_ROW = 52;
 const FILL = 0.94;
 
-/** A DOM letter for browsers without WebGL. It makes no WebGL calls. */
+/** A DOM letter for browsers without WebGL. It makes no WebGL calls. It still turns: drag or swipe it sideways,
+ *  use the arrow keys, or press the button, and the sheet swings round in CSS 3D to show the other side. */
 export function createFallbackLetter(opts: LetterOptions): LetterHandle {
   const { container, style, note } = opts;
   let side: 'front' | 'back' = 'front';
   let disposed = false;
+  // the turn of the sheet in degrees; 0 shows the front, 180 the back. `side` is the side it is coming to rest on.
+  let yaw = 0;
+  const reduced = (): boolean => opts.reducedMotion ?? (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   container.classList.add('letter-root');
   const css = document.createElement('style');
@@ -52,6 +60,9 @@ export function createFallbackLetter(opts: LetterOptions): LetterHandle {
   const back = document.createElement('div');
   back.className = 'lf-face lf-back';
   sheet.append(front, back);
+  sheet.tabIndex = 0;
+  sheet.setAttribute('role', 'img');
+  sheet.setAttribute('aria-label', opts.ariaLabel);
 
   const button = document.createElement('button');
   button.type = 'button';
@@ -146,15 +157,18 @@ export function createFallbackLetter(opts: LetterOptions): LetterHandle {
   const attrs = (): void => {
     container.dataset.letterMode = 'fallback';
     container.dataset.side = side;
-    container.dataset.yaw = '0.000';
+    container.dataset.yaw = ((yaw * Math.PI) / 180).toFixed(3);
     container.dataset.pitch = '0.000';
     container.dataset.running = 'false';
   };
 
   const show = (): void => {
-    front.hidden = side !== 'front';
-    back.hidden = side !== 'back';
-    fig.style.color = side === 'front' ? style.note.inkColor : style.note.backTextColor;
+    // the face you see is the one turned towards you, which changes as the sheet passes edge-on
+    const facing = Math.cos((yaw * Math.PI) / 180) >= 0 ? 'front' : 'back';
+    front.hidden = facing !== 'front';
+    back.hidden = facing !== 'back';
+    sheet.style.transform = yaw % 360 === 0 ? '' : `perspective(1400px) rotateY(${yaw.toFixed(2)}deg)`;
+    fig.style.color = facing === 'front' ? style.note.inkColor : style.note.backTextColor;
     sheet.style.color = fig.style.color;
     attrs();
   };
@@ -173,11 +187,92 @@ export function createFallbackLetter(opts: LetterOptions): LetterHandle {
     sheet.style.width = `${Math.max(1, Math.floor(width))}px`;
   };
 
+  // ---- turning ----
+  let raf = 0;
+  const settleTo = (target: number): void => {
+    cancelAnimationFrame(raf);
+    side = Math.round(target / 180) % 2 === 0 ? 'front' : 'back';
+    if (reduced()) {
+      yaw = target;
+      show();
+      return;
+    }
+    const from = yaw;
+    const span = target - from;
+    const ms = Math.min(900, 320 + Math.abs(span) * 2.4);
+    const t0 = performance.now();
+    const step = (now: number): void => {
+      if (disposed) return;
+      const t = Math.min(1, (now - t0) / ms);
+      const e = 1 - Math.pow(1 - t, 3);
+      yaw = from + span * e;
+      show();
+      if (t < 1) raf = requestAnimationFrame(step);
+    };
+    attrs();
+    raf = requestAnimationFrame(step);
+  };
+  const nearestRest = (v: number): number => Math.round(v / 180) * 180;
+  const turn = (dir: 1 | -1): void => settleTo(nearestRest(yaw) + dir * 180);
+
   const flip = (): void => {
     if (disposed) return;
-    side = side === 'front' ? 'back' : 'front';
-    show();
+    turn(1);
   };
+
+  // drag or swipe sideways to turn it; a thumb moving up and down still scrolls the page
+  let held: { id: number; x: number; y: number; ox: number; oy: number; t: number; v: number; engaged: boolean } | null = null;
+  sheet.addEventListener('pointerdown', (e) => {
+    if (held || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    cancelAnimationFrame(raf);
+    held = { id: e.pointerId, x: e.clientX, y: e.clientY, ox: e.clientX, oy: e.clientY, t: e.timeStamp, v: 0, engaged: e.pointerType !== 'touch' };
+    try {
+      sheet.setPointerCapture(e.pointerId);
+    } catch {
+      /* the pointer may already be gone */
+    }
+    sheet.classList.add('lf-held');
+  });
+  sheet.addEventListener('pointermove', (e) => {
+    if (!held || e.pointerId !== held.id) return;
+    if (!held.engaged) {
+      const sx = e.clientX - held.ox;
+      const sy = e.clientY - held.oy;
+      if (Math.abs(sx) <= 8 || Math.abs(sx) <= Math.abs(sy)) return;
+      held.engaged = true;
+      held.x = e.clientX;
+      held.t = e.timeStamp;
+      return;
+    }
+    const dx = e.clientX - held.x;
+    const deg = (dx / Math.max(160, sheet.clientWidth)) * 180;
+    const dt = Math.max(1, e.timeStamp - held.t);
+    held.v = 0.6 * (deg / dt) + 0.4 * held.v;
+    yaw += deg;
+    held.x = e.clientX;
+    held.t = e.timeStamp;
+    show();
+  });
+  const release = (e: PointerEvent): void => {
+    if (!held || e.pointerId !== held.id) return;
+    const v = held.v;
+    const engaged = held.engaged;
+    held = null;
+    sheet.classList.remove('lf-held');
+    if (!engaged) return settleTo(nearestRest(yaw));
+    // a flick carries on round to the next side (never further); a slow drag settles on the nearer one
+    if (Math.abs(v) > 0.25) settleTo((v > 0 ? Math.ceil(yaw / 180 + 0.001) : Math.floor(yaw / 180 - 0.001)) * 180);
+    else settleTo(nearestRest(yaw));
+  };
+  sheet.addEventListener('pointerup', release);
+  sheet.addEventListener('pointercancel', release);
+  sheet.addEventListener('lostpointercapture', release);
+  sheet.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') turn(1);
+    else if (e.key === 'ArrowLeft') turn(-1);
+    else return;
+    e.preventDefault();
+  });
 
   fig.append(sheet, button);
   container.append(css, fig);
@@ -203,16 +298,17 @@ export function createFallbackLetter(opts: LetterOptions): LetterHandle {
     mode: 'fallback',
     ready: Promise.resolve(),
     flip,
-    rotateBy: () => {},
+    rotateBy: (dYaw: number) => settleTo(nearestRest(yaw + (dYaw * 180) / Math.PI)),
     reset: () => {
-      if (side !== 'front') flip();
+      if (side !== 'front') turn(1);
     },
-    getState: () => ({ yaw: 0, pitch: 0, side, running: false }),
+    getState: () => ({ yaw: (yaw * Math.PI) / 180, pitch: 0, side, running: false }),
     stats: () => ({ renders: 0, loopActive: false, pixelRatio: 1, visible: true }),
     snapshot: () => '',
     dispose: () => {
       if (disposed) return;
       disposed = true;
+      cancelAnimationFrame(raf);
       ro?.disconnect();
       css.remove();
       fig.remove();

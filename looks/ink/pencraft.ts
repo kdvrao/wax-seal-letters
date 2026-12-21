@@ -7,6 +7,8 @@ export interface Item {
   d?: string;
   cls: string;
   text?: { x: number; y: number; value: string; size: number; rot?: number };
+  /** Moving part this item belongs to, as a path of group names ("ride/wheel"); the page animates groups. */
+  g?: string;
 }
 
 export interface Art {
@@ -14,6 +16,8 @@ export interface Art {
   h: number;
   items: Item[];
   anchors: { in?: P; out?: P };
+  /** Pivot points for moving parts, by full group path, in drawing units. */
+  pivots?: Record<string, P>;
 }
 
 const f = (n: number): string => (Math.round(n * 10) / 10).toString();

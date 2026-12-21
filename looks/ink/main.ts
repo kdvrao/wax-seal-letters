@@ -11,11 +11,14 @@ import { onReducedMotionChange, prefersReducedMotion } from '../../src/shared/mo
 import { mountSwitcher } from '../../src/shared/switcher';
 import { createTapDemo } from '../../src/shared/tapdemo';
 import * as art from './art';
+import * as footers from './footers';
 import { letterStyle } from './letterStyle';
 import { createPen } from './pen';
 import type { Art, Item } from './pencraft';
 
 const NS = 'http://www.w3.org/2000/svg';
+
+
 const initial = content.note.sealText;
 const root = document.documentElement;
 
@@ -38,16 +41,32 @@ const makers: Record<string, () => Art> = {
   useRings: art.useRings,
   useNote: () => art.useNote(initial),
   flourish: art.flourish,
-  footerScene: () => art.footerScene(initial),
+  footerScene: () => footers.footerRide(initial),
   heroStamp: art.heroStamp,
 };
 
-const FILLS = new Set(['wax', 'paperfill', 'ink']);
+const FILLS = new Set(['wax', 'paperfill', 'ink', 'note', 'glow']);
 
 function paint(svg: SVGSVGElement, a: Art): void {
   svg.setAttribute('viewBox', `0 0 ${a.w} ${a.h}`);
   let i = 0;
   const frag = document.createDocumentFragment();
+  // Moving parts go in nested groups, created where their first item falls so the layering is kept.
+  const groups = new Map<string, SVGGElement>();
+  const groupFor = (path: string): SVGGElement => {
+    let g = groups.get(path);
+    if (g) return g;
+    const cut = path.lastIndexOf('/');
+    const parent: ParentNode = cut < 0 ? frag : groupFor(path.slice(0, cut));
+    g = document.createElementNS(NS, 'g');
+    g.setAttribute('class', `mv mv-${path.slice(cut + 1)}`);
+    const pivot = a.pivots?.[path];
+    if (pivot) g.style.transformOrigin = `${pivot[0]}px ${pivot[1]}px`;
+    parent.appendChild(g);
+    groups.set(path, g);
+    return g;
+  };
+  const host = (item: Item): ParentNode => (item.g ? groupFor(item.g) : frag);
   for (const item of a.items as Item[]) {
     if (item.text) {
       const t = document.createElementNS(NS, 'text');
@@ -59,7 +78,7 @@ function paint(svg: SVGSVGElement, a: Art): void {
       t.setAttribute('data-fill', '');
       t.style.transitionDelay = `${Math.min(i * 40, 2200) + 500}ms`;
       t.textContent = item.text.value;
-      frag.appendChild(t);
+      host(item).appendChild(t);
       continue;
     }
     const p = document.createElementNS(NS, 'path');
@@ -73,7 +92,7 @@ function paint(svg: SVGSVGElement, a: Art): void {
       p.setAttribute('pathLength', '100');
       p.style.transitionDelay = `${Math.min(i * 55, 2400)}ms`;
     }
-    frag.appendChild(p);
+    host(item).appendChild(p);
     i++;
   }
   for (const kind of ['in', 'out'] as const) {
@@ -146,8 +165,13 @@ function disarmScrollEffects(): void {
 }
 
 armScrollEffects();
+// the postman in the footer pedals and whistles while he is on screen
+const footSvg = document.querySelector<SVGSVGElement>('svg[data-art="footerScene"]');
+const rideMotion = footSvg ? footers.startRide(footSvg, () => motion.reduced) : () => undefined;
+
 onReducedMotionChange((reduced) => {
   motion.reduced = reduced;
+  rideMotion();
   if (reduced) disarmScrollEffects();
   else armScrollEffects();
 });
