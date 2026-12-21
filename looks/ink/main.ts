@@ -12,6 +12,7 @@ import { mountSwitcher } from '../../src/shared/switcher';
 import { createTapDemo } from '../../src/shared/tapdemo';
 import * as art from './art';
 import * as footers from './footers';
+import { raiseCurtain } from './curtain';
 import { letterStyle } from './letterStyle';
 import { createPen } from './pen';
 import type { Art, Item } from './pencraft';
@@ -164,7 +165,11 @@ function disarmScrollEffects(): void {
   root.classList.remove('anim');
 }
 
-armScrollEffects();
+// On a first visit the curtain raiser plays; the page starts drawing itself in as the curtains part.
+const curtainPlaying = document.documentElement.classList.contains('curtain-on');
+const curtain = raiseCurtain(initial);
+if (curtainPlaying) void curtain.parting.then(armScrollEffects);
+else armScrollEffects();
 // the postman in the footer pedals and whistles while he is on screen
 const footSvg = document.querySelector<SVGSVGElement>('svg[data-art="footerScene"]');
 const rideMotion = footSvg ? footers.startRide(footSvg, () => motion.reduced) : () => undefined;
@@ -191,7 +196,8 @@ function press(): void {
   void heroFig.offsetWidth;
   heroFig.classList.add('press');
 }
-press();
+if (curtainPlaying) void curtain.parting.then(() => window.setTimeout(press, 900));
+else press();
 heroFig?.addEventListener('click', () => {
   heroFig.classList.add('again');
   press();
