@@ -16,8 +16,8 @@ describe('content', () => {
   it('has two uses: weddings then notes', () => {
     expect(content.uses.items.map((u) => u.id)).toEqual(['weddings', 'notes']);
   });
-  it('section copy is 200 to 300 words, excluding the note', () => {
-    const { note: _note, ...sections } = content;
+  it('section copy is 200 to 300 words, excluding the note and the share description', () => {
+    const { note: _note, meta: _meta, ...sections } = content;
     const total = strings(sections).reduce((n, s) => n + words(s), 0);
     expect(total).toBeGreaterThanOrEqual(200);
     expect(total).toBeLessThanOrEqual(300);

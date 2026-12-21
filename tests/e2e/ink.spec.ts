@@ -1,10 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
 import { looks } from '../../src/shared/looks.ts';
 import { letterStyle } from '../../looks/ink/letterStyle.ts';
-import { lookPath } from './helpers.ts';
+import { lookPath, webGLOnlyWhereNeeded } from './helpers.ts';
 import { runLookContract } from './lookContract.ts';
 
 runLookContract('ink');
+
+test.beforeEach(async ({ page }, info) => webGLOnlyWhereNeeded(page, info.title));
 
 const POOL = ['IM Fell English', 'Reenie Beanie', 'La Belle Aurore'];
 const label = looks.find((l) => l.id === 'ink')!.label;

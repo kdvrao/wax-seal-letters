@@ -3,6 +3,12 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mountSwitcher } from '../../src/shared/switcher';
 import { looks, lookUrl } from '../../src/shared/looks';
 
+// The live site has the switcher off; these tests check the switcher itself, so turn it on here.
+vi.mock('../../src/shared/config', async (orig) => {
+  const real = await orig<typeof import('../../src/shared/config')>();
+  return { ...real, siteConfig: { ...real.siteConfig, showLookSwitcher: true } };
+});
+
 afterEach(() => {
   document.body.innerHTML = '';
 });

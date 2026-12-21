@@ -166,3 +166,45 @@ export async function swipeVerticalWithDrift(page: Page, from: Locator, dy: numb
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   await cdp.detach();
 }
+
+/** The 3D letter draws real pixels once it is scrolled into view. */
+export async function expectLetterRenders(page: Page, url: string): Promise<void> {
+  await page.goto(url, { waitUntil: 'domcontentloaded' });
+  const letter = page.locator('[data-testid="letter"]');
+  await letter.scrollIntoViewIfNeeded();
+  await expect(letter).toHaveAttribute('data-letter-mode', 'webgl');
+  const canvas = letter.locator('.letter-canvas');
+  await expect(canvas).toBeVisible();
+  // A WebGL canvas read with toDataURL can be blank, so screenshot the element and count its colours.
+  await expect
+    .poll(
+      async () => {
+        const png = (await canvas.screenshot()).toString('base64');
+        return page.evaluate(async (b64) => {
+          const img = new Image();
+          img.src = `data:image/png;base64,${b64}`;
+          await img.decode();
+          const c = document.createElement('canvas');
+          c.width = Math.min(img.width, 200);
+          c.height = Math.min(img.height, 200);
+          const g = c.getContext('2d')!;
+          g.drawImage(img, 0, 0, c.width, c.height);
+          const d = g.getImageData(0, 0, c.width, c.height).data;
+          const seen = new Set<number>();
+          for (let i = 0; i < d.length; i += 4) seen.add((d[i] >> 3) * 1024 + (d[i + 1] >> 3) * 32 + (d[i + 2] >> 3));
+          return seen.size;
+        }, png);
+      },
+      { timeout: 15000, message: 'canvas has more than a handful of colours' },
+    )
+    .toBeGreaterThan(8);
+}
+
+// Tests whose subject is the 3D letter, or that watch the real page for errors, keep WebGL.
+// Every other test gets the flat paper letter: software WebGL on a machine with no graphics card is
+// what made the browser run slow, and those tests check copy, order, links and layout only.
+const NEEDS_WEBGL = /^letter:|console errors|letter renders|non-blank snapshot|no 404/;
+
+export async function webGLOnlyWhereNeeded(page: Page, title: string): Promise<void> {
+  if (!NEEDS_WEBGL.test(title)) await forceNoWebGL(page);
+}

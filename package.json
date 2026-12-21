@@ -50,7 +50,8 @@
     "test:e2e:desk": "cross-env PW_NAME=desk PW_PORT=4302 SITE_ONLY=desk playwright test desk.spec",
     "test:e2e:house": "cross-env PW_NAME=house PW_PORT=4303 SITE_ONLY=house playwright test house.spec",
     "test:e2e:hybrid": "cross-env PW_NAME=hybrid PW_PORT=4304 SITE_ONLY=hybrid playwright test hybrid.spec",
-    "test:e2e:all": "cross-env PW_NAME=all PW_PORT=4305 playwright test",
-    "verify": "npm run check && npm run test:e2e:all && npm run test:e2e:engine"
+    "verify": "npm run check && npm run test:e2e",
+    "test:e2e": "cross-env PW_NAME=site PW_PORT=4306 SITE_ONLY=ink playwright test ink.spec site.spec",
+    "test:e2e:archive": "cross-env PW_NAME=all PW_PORT=4305 playwright test archive.spec desk.spec house.spec hybrid.spec"
   }
 }

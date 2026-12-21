@@ -8,7 +8,9 @@ export interface LetterNote {
   sealText: string;
 }
 export interface Content {
-  hero: { headline: string; intro: string };
+  meta: { description: string };
+  hero: { eyebrow: string; headline: string; intro: string };
+  cta: { start: string; more: string };
   how: { title: string; steps: readonly [Step, Step, Step, Step] };
   tap: { title: string; text: string; demoLabel: string; button: string; reset: string; result: string };
   opens: { title: string; text: string; exampleLabel: string; hint: string; flipButton: string; ariaLabel: string };
@@ -25,55 +27,61 @@ export interface Content {
 }
 
 export const content: Content = {
+  meta: {
+    description:
+      'A real letter, sealed in wax, that opens your note or wedding website when they tap the seal with a phone. Send us the words and the addresses. We make it and post it.',
+  },
   hero: {
+    eyebrow: 'Wax-sealed letters with a hidden NFC chip',
     headline: 'A letter you can hold, with a seal you can tap.',
     intro:
-      'We make finished letters sealed with wax. Under the wax sits a small NFC chip. Tap a phone to the seal and a page opens.',
+      'Send us your words and their address. We seal it in wax over a tiny chip and post it. One tap of a phone opens your page.',
   },
+  cta: { start: 'Start your letter', more: 'See how it works' },
   how: {
-    title: 'How it works',
+    title: 'You send two things. We do the rest.',
     steps: [
-      { title: 'Your words', text: 'Send your note, or a link such as your wedding website.' },
-      { title: 'Their address', text: 'Tell us who it goes to and where. For a wedding, send your guest list.' },
-      { title: 'We make it', text: 'We put your note or link on the chip and seal it in wax.' },
+      { title: 'Your words', text: 'Your note, or your wedding website link.' },
+      { title: 'Their address', text: 'Who it’s for and where it goes. For a wedding, your guest list.' },
+      { title: 'We make it', text: 'We set your note or link on the chip and seal it under wax.' },
       { title: 'We post it', text: 'It arrives at their door. They tap the seal and your page opens.' },
     ],
   },
   tap: {
-    title: 'Tapping the seal',
-    text: 'Holding a phone near the seal wakes the chip. The chip holds a web address, and the phone opens it.',
-    demoLabel: 'Demonstration only. This is a simulated tap, not a real chip.',
+    title: 'One tap opens your page',
+    text: 'Hold a phone near the seal and your page opens. No app needed.',
+    demoLabel: 'A simulated tap, for demonstration.',
     button: 'Tap the seal',
     reset: 'Try again',
     result: 'Your page opens here.',
   },
   opens: {
-    title: 'What opens',
-    text: 'It can be a page you already made. Or it can be a short note, shown as a letter you can turn over and look at from every side.',
-    exampleLabel: 'Example letter. The words are invented for this demonstration.',
-    hint: 'Drag to turn it. The arrow keys work too. Space turns it over.',
+    title: 'Your page, or a letter they can turn',
+    text: 'A page you already have, like your wedding website, or a short note that opens as a letter they can turn over.',
+    exampleLabel: 'An example letter, with invented words.',
+    hint: 'Drag or use the arrow keys to turn it.',
     flipButton: 'Turn it over',
     ariaLabel: 'Example letter, front and back. Use the arrow keys to turn it.',
   },
   uses: {
-    title: 'Who sends them',
+    title: 'For your wedding, or one person',
     items: [
       {
         id: 'weddings',
         title: 'Weddings',
-        text: 'An invitation, a thank-you, or a note for the day itself. The tap can open the details a guest needs.',
+        text: 'Invitations guests can hold and keep. A tap on the seal opens your wedding website.',
       },
       {
         id: 'notes',
         title: 'Personal notes',
-        text: 'A note to a friend, a parent or a partner. The seal stays shut until the reader opens it.',
+        text: 'For a friend, a parent or a partner. The seal stays whole while a tap opens your words.',
       },
     ],
   },
   contact: {
-    title: 'Get in touch',
-    text: 'Ordering opens later. For now, email us your idea.',
-    needsTitle: 'What we need from you',
+    title: 'Tell us about your letter',
+    text: 'Email us your idea. We will reply with a price and a date.',
+    needsTitle: 'What to send us',
     needs: [
       'Your note, or your link.',
       'Each recipient’s name and postal address.',

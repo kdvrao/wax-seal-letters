@@ -1,4 +1,4 @@
-import { siteConfig, emailHref, instagramUrl } from './config.ts';
+import { siteConfig, emailHref, instagramUrl, siteUrl } from './config.ts';
 import { content } from './content.ts';
 import { looks, lookUrl } from './looks.ts';
 
@@ -20,6 +20,8 @@ export function tokenMap(base?: string): Record<string, string> {
   map['config.emailHref'] = emailHref();
   map['config.instagramHandle'] = siteConfig.instagramHandle;
   map['config.instagramUrl'] = instagramUrl();
+  map['config.siteUrl'] = siteUrl;
+  map['config.shareImage'] = `${siteUrl}share.png`;
   for (const l of looks) {
     map[`looks.${l.id}.label`] = l.label;
     map[`looks.${l.id}.blurb`] = l.blurb;

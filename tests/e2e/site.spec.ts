@@ -1,18 +1,20 @@
-import { expect, test, type Page } from '@playwright/test';
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { expect, test } from '@playwright/test';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { emailHref, instagramUrl, siteConfig } from '../../src/shared/config.ts';
-import { looks, lookUrl } from '../../src/shared/looks.ts';
-import { lookPath, watchPage } from './helpers.ts';
+import { emailHref, instagramUrl, siteConfig, siteUrl } from '../../src/shared/config.ts';
+import { content } from '../../src/shared/content.ts';
+import { chooserUrl, looks, lookUrl } from '../../src/shared/looks.ts';
+import { expectLetterRenders, lookPath, watchPage, webGLOnlyWhereNeeded } from './helpers.ts';
 
-// Cross-look checks. They need the full build (npm run test:e2e:all), which writes .out/all.
-const OUT = '.out/all';
+// Site-wide checks on what is live: the home page (ink), the ink look and the look chooser.
+// Run with npm run test:e2e. Comparisons across all four looks live in archive.spec.ts.
+const OUT = `.out/${process.env.PW_NAME ?? 'site'}`;
 const BASE = '/wax-seal-letters/';
 const ids = looks.map((l) => l.id);
-const TESTIDS = ['section-hero', 'section-how', 'section-tap', 'section-opens', 'section-uses', 'section-contact'];
 const allPages: { name: string; url: string }[] = [
-  { name: 'chooser', url: lookUrl('home', BASE) },
-  ...ids.map((id) => ({ name: id, url: lookPath(id) })),
+  { name: 'chooser', url: chooserUrl(BASE) },
+  { name: 'home', url: lookUrl('home', BASE) },
+  { name: 'ink', url: lookPath('ink') },
 ];
 
 function walk(dir: string): string[] {
@@ -24,97 +26,21 @@ function walk(dir: string): string[] {
 
 const norm = (s: string): string => s.replace(/\s+/g, ' ').trim();
 
-// Contact details come from config, and only some looks print them as text, so they are not copy.
-async function sectionTexts(page: Page): Promise<Record<string, string>> {
-  return page.evaluate(([tids, cfgEmail, cfgHandle]) => {
-    const out: Record<string, string> = {};
-    for (const t of tids) {
-      const el = document.querySelector(`[data-testid="${t}"]`)?.cloneNode(true) as HTMLElement | undefined;
-      // Drawings and aria-hidden decoration (house's monogram, the seal letter from content.note) are not copy.
-      el?.querySelectorAll('svg, canvas, script, style, [aria-hidden="true"]').forEach((n) => n.remove());
-      // Layouts order blocks differently, so compare the sorted text of each block.
-      const blocks = [...(el?.querySelectorAll('*') ?? [])]
-        .filter((n) => n.children.length === 0)
-        .map((n) => (n.textContent ?? '').replace(/\s+/g, ' ').trim())
-        .filter((x) => x && x !== cfgEmail && x !== cfgHandle)
-        .sort();
-      out[t] = blocks.join(' | ');
-    }
-    return out;
-  }, [TESTIDS, siteConfig.email, siteConfig.instagramHandle] as const);
-}
 
 test.describe('site', () => {
-  test('chooser lists four looks and each link opens its page', async ({ page }) => {
-    test.setTimeout(60000);
-    const w = watchPage(page);
-    await page.goto(lookUrl('home', BASE), { waitUntil: 'domcontentloaded' });
+  test.beforeEach(async ({ page }, info) => webGLOnlyWhereNeeded(page, info.title));
+
+  test('chooser lists four looks with the right links', async ({ page }) => {
+    await page.goto(chooserUrl(BASE), { waitUntil: 'domcontentloaded' });
     await expect(page).toHaveTitle(`${siteConfig.name} | Choose a look`);
     const links = page.locator('main a');
     await expect(links).toHaveCount(4);
     await expect(links).toHaveText(looks.map((l) => l.label));
-    for (const l of looks) {
-      await page.goto(lookUrl('home', BASE), { waitUntil: 'domcontentloaded' });
-      await Promise.all([
-        page.waitForURL(`**${lookPath(l.id)}`, { waitUntil: 'commit' }),
-        page.locator('main a', { hasText: l.label }).click(),
-      ]);
-      await expect(page.locator('html')).toHaveAttribute('data-look', l.id);
-    }
-    expect(w.badResponses).toEqual([]);
+    for (let i = 0; i < looks.length; i++) await expect(links.nth(i)).toHaveAttribute('href', lookPath(looks[i].id));
   });
 
-  for (const from of ids) {
-    for (const to of ids.filter((i) => i !== from)) {
-      const link = (page: Page) => page.locator('#look-switcher nav[aria-label="Compare looks"] a', { hasText: new RegExp(`^${looks.find((l) => l.id === to)!.label}$`) });
-
-      test(`switcher ${from} to ${to} by mouse or touch`, async ({ page }, info) => {
-        // Two full 3D pages load in software WebGL; on a busy machine that alone can take ~25 s.
-        test.setTimeout(60000);
-        await page.goto(lookPath(from), { waitUntil: 'domcontentloaded' });
-        const current = page.locator('#look-switcher a[aria-current="page"]');
-        await expect(current).toHaveCount(1);
-        await expect(current).toHaveText(looks.find((l) => l.id === from)!.label);
-        if (info.project.name === 'phone') await link(page).tap();
-        else await link(page).click();
-        await page.waitForURL(`**${lookPath(to)}`, { waitUntil: 'commit' });
-        await expect(page.locator('html')).toHaveAttribute('data-look', to);
-        await expect(page.locator('#look-switcher a[aria-current="page"]')).toHaveText(looks.find((l) => l.id === to)!.label, { timeout: 15000 });
-      });
-
-      test(`switcher ${from} to ${to} by keyboard`, async ({ page }, info) => {
-        test.skip(info.project.name !== 'desktop', 'keyboard on desktop only');
-        test.setTimeout(60000);
-        await page.goto(lookPath(from), { waitUntil: 'domcontentloaded' });
-        const label = looks.find((l) => l.id === to)!.label;
-        let focused = false;
-        for (let i = 0; i < 120 && !focused; i++) {
-          await page.keyboard.press('Tab');
-          focused = await page.evaluate((lab) => {
-            const host = document.getElementById('look-switcher');
-            return host?.shadowRoot?.activeElement?.textContent === lab;
-          }, label);
-        }
-        expect(focused, `Tab reached the ${label} link`).toBe(true);
-        await page.keyboard.press('Enter');
-        await page.waitForURL(`**${lookPath(to)}`, { waitUntil: 'commit' });
-        await expect(page.locator('html')).toHaveAttribute('data-look', to);
-      });
-    }
-  }
-
-  test('every look has the same copy in every section', async ({ page }) => {
-    test.setTimeout(60000);
-    const byLook: Record<string, Record<string, string>> = {};
-    for (const id of ids) {
-      await page.goto(lookPath(id), { waitUntil: 'domcontentloaded' });
-      byLook[id] = await sectionTexts(page);
-    }
-    for (const t of TESTIDS) {
-      const ref = byLook.ink[t];
-      expect(ref.length, `${t} has text`).toBeGreaterThan(0);
-      for (const id of ids) expect(byLook[id][t], `${t} on ${id}`).toBe(ref);
-    }
+  test('the ink letter renders when scrolled into view', async ({ page }) => {
+    await expectLetterRenders(page, lookPath('ink'));
   });
 
   test('name, email and handle come from config on every page', async ({ page }) => {
@@ -142,7 +68,28 @@ test.describe('site', () => {
     expect(hits).toEqual([]);
   });
 
-  test('no 404, no foreign hosts, no console errors on all five pages', async ({ page }) => {
+  test('the home page is the ink look, with a clear action and a share preview', async ({ page }) => {
+    await page.goto(lookUrl('home', BASE), { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('html')).toHaveAttribute('data-look', 'ink');
+    await expect(page.locator('#look-switcher')).toHaveCount(0);
+    await expect(page.getByTestId('hero-eyebrow')).toHaveText(content.hero.eyebrow);
+    // The first "Start your letter" is on the first screen, phone included, with no scrolling.
+    const first = page.getByTestId('cta-start').first();
+    await expect(first).toHaveText(content.cta.start);
+    await expect(first).toBeInViewport();
+    // The same action at the top, after how it works, and at the end; all start the filled-in email.
+    const starts = page.locator('[data-testid="cta-start"], [data-testid="contact-email"]');
+    await expect(starts).toHaveCount(3);
+    for (let i = 0; i < 3; i++) await expect(starts.nth(i)).toHaveAttribute('href', emailHref());
+    await expect(page.locator('section[data-testid="section-contact"]')).not.toContainText(/later/i);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', content.meta.description);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', `${siteUrl}share.png`);
+    const shot = readFileSync(join(OUT, 'share.png'));
+    expect(shot.readUInt32BE(16)).toBe(1200);
+    expect(shot.readUInt32BE(20)).toBe(630);
+  });
+
+  test('no 404, no foreign hosts, no console errors on every page', async ({ page }) => {
     test.setTimeout(60000);
     for (const p of allPages) {
       const w = watchPage(page);
@@ -164,7 +111,7 @@ test.describe('site', () => {
 
   test('built HTML has no root-absolute paths outside the base', () => {
     const htmls = walk(OUT).filter((f) => f.endsWith('.html'));
-    expect(htmls.length).toBe(5);
+    expect(htmls.map((f) => f.replace(/\\/g, '/'))).toEqual(expect.arrayContaining([`${OUT}/index.html`, `${OUT}/looks/index.html`, `${OUT}/looks/ink/index.html`]));
     const bad: string[] = [];
     for (const f of htmls) {
       const src = readFileSync(f, 'utf8');
@@ -184,30 +131,8 @@ test.describe('site', () => {
     }
   });
 
-  test('the four looks differ in type, background and layout', async ({ page }) => {
-    test.setTimeout(60000);
-    const sigs: string[] = [];
-    for (const id of ids) {
-      await page.goto(lookPath(id), { waitUntil: 'domcontentloaded' });
-      const s = await page.evaluate((tids) => {
-        const top = (t: string) => document.querySelector(`[data-testid="${t}"]`)!.getBoundingClientRect();
-        const y0 = window.scrollY;
-        return {
-          font: getComputedStyle(document.querySelector('h1')!).fontFamily,
-          bg: getComputedStyle(document.body).backgroundColor,
-          layout: tids.map((t) => `${Math.round((top(t).top + y0) / 50)}:${Math.round(top(t).width / 20)}:${Math.round(top(t).height / 50)}`).join('|'),
-        };
-      }, TESTIDS);
-      sigs.push(JSON.stringify(s));
-      expect(s.layout.length).toBeGreaterThan(0);
-    }
-    expect(new Set(sigs.map((s) => JSON.parse(s).font)).size, 'distinct h1 fonts').toBe(4);
-    expect(new Set(sigs.map((s) => JSON.parse(s).bg)).size, 'distinct backgrounds').toBe(4);
-    expect(new Set(sigs.map((s) => JSON.parse(s).layout)).size, 'distinct layouts').toBe(4);
-  });
-
   test('built CSS has no backdrop-filter, and no gradient( outside desk', () => {
-    for (const id of ids) {
+    for (const id of ids.filter((i) => existsSync(join(OUT, 'looks', i, 'index.html')))) {
       const html = readFileSync(join(OUT, 'looks', id, 'index.html'), 'utf8');
       const hrefs = [...html.matchAll(/<link[^>]+rel="stylesheet"[^>]*href="([^"]+)"/g)].map((m) => m[1]);
       expect(hrefs.length, `${id} stylesheets`).toBeGreaterThan(0);
@@ -232,38 +157,4 @@ test.describe('site', () => {
       expect(m ? `${p.name}: "${body.slice(Math.max(0, m.index - 30), m.index + 40)}"` : null).toBeNull();
     }
   });
-
-  for (const id of ids) {
-    test(`letter renders on ${id} when scrolled into view`, async ({ page }) => {
-      await page.goto(lookPath(id), { waitUntil: 'domcontentloaded' });
-      const letter = page.locator('[data-testid="letter"]');
-      await letter.scrollIntoViewIfNeeded();
-      await expect(letter).toHaveAttribute('data-letter-mode', 'webgl');
-      const canvas = letter.locator('.letter-canvas');
-      await expect(canvas).toBeVisible();
-      // A WebGL canvas read with toDataURL can be blank, so screenshot the element and count its colours.
-      await expect
-        .poll(
-          async () => {
-            const png = (await canvas.screenshot()).toString('base64');
-            return page.evaluate(async (b64) => {
-              const img = new Image();
-              img.src = `data:image/png;base64,${b64}`;
-              await img.decode();
-              const c = document.createElement('canvas');
-              c.width = Math.min(img.width, 200);
-              c.height = Math.min(img.height, 200);
-              const g = c.getContext('2d')!;
-              g.drawImage(img, 0, 0, c.width, c.height);
-              const d = g.getImageData(0, 0, c.width, c.height).data;
-              const seen = new Set<number>();
-              for (let i = 0; i < d.length; i += 4) seen.add((d[i] >> 3) * 1024 + (d[i + 1] >> 3) * 32 + (d[i + 2] >> 3));
-              return seen.size;
-            }, png);
-          },
-          { timeout: 15000, message: 'canvas has more than a handful of colours' },
-        )
-        .toBeGreaterThan(8);
-    });
-  }
 });

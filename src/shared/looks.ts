@@ -14,6 +14,10 @@ export function defaultBase(): string {
     : '/wax-seal-letters/';
 }
 
+export function chooserUrl(base: string = defaultBase()): string {
+  return `${base}looks/`;
+}
+
 export function lookUrl(id: LookId | 'home', base: string = defaultBase()): string {
   return id === 'home' ? base : `${base}looks/${id}/`;
 }

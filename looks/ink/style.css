@@ -234,3 +234,12 @@ section { padding-block: clamp(48px, 7vw, 92px); }
 .needs-title { font-size: 1.15rem; line-height: 1.3; margin: 1.6em 0 0.5em; }
 .needs { margin: 0 0 1.6em; padding-left: 1.2em; }
 .needs li { margin: 0.25em 0; }
+
+/* Quick wins: a label above the headline, and one clear action */
+.eyebrow { font-size: 1rem; letter-spacing: 0.02em; color: var(--ink-soft); margin-bottom: 0.9em; }
+.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 1.8em; }
+.cta-row .more { text-decoration: underline; text-underline-offset: 6px; min-height: 44px; display: inline-flex; align-items: center; }
+.cta-row .more:hover { color: var(--wax); }
+.cta-after { margin-top: clamp(40px, 5vw, 64px); justify-content: center; }
+.links { align-items: center; }
+.links a.btn, .cta-row a.btn { font-size: 1.1rem; font-style: normal; text-decoration: none; display: inline-flex; align-items: center; min-height: 48px; }

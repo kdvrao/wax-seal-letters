@@ -17,7 +17,7 @@ Import with static imports, for example `import '@fontsource/caveat/400.css'`.
 | build | `npm run build` |
 | check (typecheck, lint, test, build) | `npm run check` |
 | e2e | `npm run test:e2e:<name>` with name one of `foundation`, `engine`, `ink`, `desk`, `house`, `hybrid`, `all` |
-| final gate | `npm run verify` (check, then `test:e2e:all`) |
+| final gate | `npm run verify` (check, then `test:e2e`: ink, home and site checks). The three archived looks: `test:e2e:archive` |
 
 `test:e2e:foundation` excludes tests whose title contains `letter:` until the engine exists (T2). Scripts use `cross-env`, so they work in PowerShell and Git Bash.
 
@@ -61,4 +61,4 @@ Enforced by `tests/e2e/lookContract.ts`. Keep this DOM and restyle freely.
 A1 gradient and backdrop-filter rule above. A2 the seal is a dense displaced mesh with a physical material. A3 `LetterStyle.seal.side: 'front' | 'back'` (default back). A4 the engine exports `renderSealImage(style, sizePx)`. A5 the example note body is the one in `src/shared/content.ts`.
 
 ## Removing the look switcher
-Set `siteConfig.showLookSwitcher = false` in `src/shared/config.ts`. `mountSwitcher` then returns null on every page. The chooser page and the look pages stay. `tests/e2e/site.spec.ts` (cross-look checks, run by `test:e2e:all`) checks the switcher, so remove its switcher tests together with the switcher.
+Set `siteConfig.showLookSwitcher = false` in `src/shared/config.ts`. `mountSwitcher` then returns null on every page. The chooser page and the look pages stay. `tests/e2e/archive.spec.ts` (cross-look checks, run by `test:e2e:archive`) skips its switcher tests while the switcher is off.

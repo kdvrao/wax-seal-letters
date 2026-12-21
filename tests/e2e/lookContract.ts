@@ -8,12 +8,15 @@ import {
   expectNoHorizontalOverflow,
   expectNothingMoves,
   forceNoWebGL,
+  webGLOnlyWhereNeeded,
   lookPath,
   swipeVertical,
   watchPage,
 } from './helpers.ts';
 
 const SECTIONS = ['hero', 'how', 'tap', 'opens', 'uses', 'contact'] as const;
+// Ink is the chosen look: who it is for comes straight after the hero.
+const INK_SECTIONS = ['hero', 'uses', 'how', 'tap', 'opens', 'contact'] as const;
 const text = (page: Page, testid: string) => page.locator(`[data-testid="${testid}"]`);
 const num = async (page: Page, attr: string): Promise<number> =>
   Number(await text(page, 'letter').getAttribute(attr));
@@ -22,6 +25,8 @@ export function runLookContract(id: LookId): void {
   const info = looks.find((l) => l.id === id)!;
 
   test.describe(`look ${id}`, () => {
+    test.beforeEach(async ({ page }, info) => webGLOnlyWhereNeeded(page, info.title));
+
     test('contract: sections exist in order, with copy equal to content', async ({ page }) => {
       await page.goto(lookPath(id));
       await expect(page).toHaveTitle(`${siteConfig.name} | ${info.label}`);
@@ -34,7 +39,7 @@ export function runLookContract(id: LookId): void {
       const order = await page.$$eval('[data-testid^="section-"]', (els) =>
         els.map((e) => e.getAttribute('data-testid')),
       );
-      expect(order).toEqual(SECTIONS.map((s) => `section-${s}`));
+      expect(order).toEqual((id === 'ink' ? INK_SECTIONS : SECTIONS).map((s) => `section-${s}`));
 
       await expect(text(page, 'section-hero')).toContainText(content.hero.intro);
       await expect(text(page, 'section-how')).toContainText(content.how.title);
@@ -69,6 +74,7 @@ export function runLookContract(id: LookId): void {
     });
 
     test('contract: switcher shows four links and marks the current look', async ({ page }) => {
+      test.skip(!siteConfig.showLookSwitcher, 'the look switcher is turned off');
       await page.goto(lookPath(id));
       const links = page.locator('#look-switcher nav[aria-label="Compare looks"] a');
       await expect(links).toHaveCount(4);

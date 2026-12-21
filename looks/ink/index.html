@@ -4,6 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{{config.name}} | {{looks.ink.label}}</title>
+    <meta name="description" content="{{copy.meta.description}}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="{{config.name}}: {{copy.hero.eyebrow}}" />
+    <meta property="og:description" content="{{copy.meta.description}}" />
+    <meta property="og:url" content="{{config.siteUrl}}" />
+    <meta property="og:image" content="{{config.shareImage}}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
@@ -18,14 +27,33 @@
     <main>
       <section data-testid="section-hero" class="hero">
         <div class="hero-text">
+          <p class="eyebrow" data-testid="hero-eyebrow" data-ink-extra>{{copy.hero.eyebrow}}</p>
           <h1>{{copy.hero.headline}}</h1>
           <p class="lede">{{copy.hero.intro}}</p>
+          <p class="cta-row" data-ink-extra>
+            <a class="btn btn-wax" data-testid="cta-start" href="{{config.emailHref}}">{{copy.cta.start}}</a>
+            <a class="more" href="#how">{{copy.cta.more}}</a>
+          </p>
         </div>
         <figure class="art hero-envelope"><svg data-art="heroEnvelope" aria-hidden="true" focusable="false"></svg></figure>
         <figure class="art hero-nib"><svg data-art="heroNib" aria-hidden="true" focusable="false"></svg></figure>
       </section>
 
-      <section data-testid="section-how" class="how">
+      <section data-testid="section-uses" class="uses">
+        <div class="sec-head" data-reveal><h2>{{copy.uses.title}}</h2></div>
+        <div class="use-list">
+          <article data-testid="use" class="use use-weddings">
+            <figure class="art"><svg data-art="useRings" aria-hidden="true" focusable="false"></svg></figure>
+            <div class="use-text" data-reveal><h3>{{copy.uses.items.0.title}}</h3><p>{{copy.uses.items.0.text}}</p></div>
+          </article>
+          <article data-testid="use" class="use use-notes">
+            <figure class="art"><svg data-art="useNote" aria-hidden="true" focusable="false"></svg></figure>
+            <div class="use-text" data-reveal><h3>{{copy.uses.items.1.title}}</h3><p>{{copy.uses.items.1.text}}</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section data-testid="section-how" class="how" id="how">
         <div class="sec-head" data-reveal><h2>{{copy.how.title}}</h2></div>
         <ol class="steps">
           <li data-testid="step" class="step step-write">
@@ -45,6 +73,9 @@
             <div class="step-text" data-reveal><h3>{{copy.how.steps.3.title}}</h3><p>{{copy.how.steps.3.text}}</p></div>
           </li>
         </ol>
+        <p class="cta-row cta-after" data-reveal data-ink-extra>
+          <a class="btn btn-wax" data-testid="cta-start" href="{{config.emailHref}}">{{copy.cta.start}}</a>
+        </p>
       </section>
 
       <section data-testid="section-tap" class="tap">
@@ -90,27 +121,13 @@
         </div>
       </section>
 
-      <section data-testid="section-uses" class="uses">
-        <div class="sec-head" data-reveal><h2>{{copy.uses.title}}</h2></div>
-        <div class="use-list">
-          <article data-testid="use" class="use use-weddings">
-            <figure class="art"><svg data-art="useRings" aria-hidden="true" focusable="false"></svg></figure>
-            <div class="use-text" data-reveal><h3>{{copy.uses.items.0.title}}</h3><p>{{copy.uses.items.0.text}}</p></div>
-          </article>
-          <article data-testid="use" class="use use-notes">
-            <figure class="art"><svg data-art="useNote" aria-hidden="true" focusable="false"></svg></figure>
-            <div class="use-text" data-reveal><h3>{{copy.uses.items.1.title}}</h3><p>{{copy.uses.items.1.text}}</p></div>
-          </article>
-        </div>
-      </section>
-
       <section data-testid="section-contact" class="contact">
         <div class="contact-text" data-reveal>
           <h2>{{copy.contact.title}}</h2>
           <p>{{copy.contact.text}}</p>
           <h3 class="needs-title">{{copy.contact.needsTitle}}</h3><ul class="needs" data-testid="contact-needs"><li>{{copy.contact.needs.0}}</li><li>{{copy.contact.needs.1}}</li><li>{{copy.contact.needs.2}}</li></ul>
           <p class="links">
-            <a data-testid="contact-email" href="{{config.emailHref}}">{{copy.contact.emailLabel}}</a>
+            <a class="btn btn-wax" data-ink-extra data-testid="contact-email" href="{{config.emailHref}}">{{copy.cta.start}}</a>
             <a data-testid="contact-instagram" href="{{config.instagramUrl}}">{{copy.contact.instagramLabel}}</a>
           </p>
         </div>
