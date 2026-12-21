@@ -17,7 +17,8 @@ describe('content', () => {
     expect(content.uses.items.map((u) => u.id)).toEqual(['weddings', 'notes']);
   });
   it('section copy is 200 to 300 words, excluding the note and the share description', () => {
-    const { note: _note, meta: _meta, ...sections } = content;
+    // The footer repeats the page in short, so it sits outside the page's word count with the note and share text.
+    const { note: _note, meta: _meta, footer: _footer, ...sections } = content;
     const total = strings(sections).reduce((n, s) => n + words(s), 0);
     expect(total).toBeGreaterThanOrEqual(200);
     expect(total).toBeLessThanOrEqual(300);

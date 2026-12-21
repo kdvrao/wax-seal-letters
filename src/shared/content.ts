@@ -23,6 +23,14 @@ export interface Content {
     emailLabel: string;
     instagramLabel: string;
   };
+  footer: {
+    line: string;
+    pageTitle: string;
+    links: readonly [string, string, string, string];
+    ctaTitle: string;
+    ctaText: string;
+    contactTitle: string;
+  };
   note: LetterNote;
 }
 
@@ -89,6 +97,14 @@ export const content: Content = {
     ],
     emailLabel: 'Email us',
     instagramLabel: 'Instagram',
+  },
+  footer: {
+    line: 'Real letters, sealed in wax, that open on a phone.',
+    pageTitle: 'On this page',
+    links: ['Weddings and notes', 'How it works', 'Try a tap', 'What to send us'],
+    ctaTitle: 'Your letter starts with an email',
+    ctaText: 'Tell us the words and where it goes. We reply with a price and a date.',
+    contactTitle: 'Find us',
   },
   note: {
     greeting: 'Dear Mara,',

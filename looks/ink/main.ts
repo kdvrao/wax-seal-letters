@@ -36,6 +36,8 @@ const makers: Record<string, () => Art> = {
   useRings: art.useRings,
   useNote: () => art.useNote(initial),
   flourish: art.flourish,
+  footerScene: () => art.footerScene(initial),
+  heroStamp: art.heroStamp,
 };
 
 const FILLS = new Set(['wax', 'paperfill', 'ink']);
@@ -151,6 +153,23 @@ onReducedMotionChange((reduced) => {
 // ---- the one pen line --------------------------------------------------------------------------------------
 
 createPen(() => motion.reduced);
+
+// ---- the seal is pressed --------------------------------------------------------------------------------------
+// On arrival a stamp comes down on the hero seal and the initial appears; clicking the envelope presses it again.
+
+const heroFig = document.querySelector<HTMLElement>('.hero-envelope');
+document.querySelector('svg.stamp')?.classList.add('drawn');
+function press(): void {
+  if (!heroFig || motion.reduced) return;
+  heroFig.classList.remove('press');
+  void heroFig.offsetWidth;
+  heroFig.classList.add('press');
+}
+press();
+heroFig?.addEventListener('click', () => {
+  heroFig.classList.add('again');
+  press();
+});
 
 // ---- the tap demonstration -----------------------------------------------------------------------------------
 

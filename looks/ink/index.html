@@ -35,11 +35,11 @@
             <a class="more" href="#how">{{copy.cta.more}}</a>
           </p>
         </div>
-        <figure class="art hero-envelope"><svg data-art="heroEnvelope" aria-hidden="true" focusable="false"></svg></figure>
+        <figure class="art hero-envelope"><svg data-art="heroEnvelope" aria-hidden="true" focusable="false"></svg><svg class="stamp" data-art="heroStamp" data-manual aria-hidden="true" focusable="false"></svg></figure>
         <figure class="art hero-nib"><svg data-art="heroNib" aria-hidden="true" focusable="false"></svg></figure>
       </section>
 
-      <section data-testid="section-uses" class="uses">
+      <section data-testid="section-uses" class="uses" id="uses">
         <div class="sec-head" data-reveal><h2>{{copy.uses.title}}</h2></div>
         <div class="use-list">
           <article data-testid="use" class="use use-weddings">
@@ -78,7 +78,7 @@
         </p>
       </section>
 
-      <section data-testid="section-tap" class="tap">
+      <section data-testid="section-tap" class="tap" id="tap">
         <div class="tap-head" data-reveal>
           <h2>{{copy.tap.title}}</h2>
           <p>{{copy.tap.text}}</p>
@@ -121,7 +121,7 @@
         </div>
       </section>
 
-      <section data-testid="section-contact" class="contact">
+      <section data-testid="section-contact" class="contact" id="contact">
         <div class="contact-text" data-reveal>
           <h2>{{copy.contact.title}}</h2>
           <p>{{copy.contact.text}}</p>
@@ -134,8 +134,35 @@
         <figure class="art flourish"><svg data-art="flourish" aria-hidden="true" focusable="false"></svg></figure>
       </section>
     </main>
-    <footer>
-      <p>{{config.name}}</p>
+    <footer class="site-foot" data-testid="site-footer">
+      <div class="foot-inner">
+        <div class="foot-brand">
+          <p class="foot-name">{{config.name}}</p>
+          <p class="foot-line">{{copy.footer.line}}</p>
+        </div>
+        <nav class="foot-col" aria-label="{{copy.footer.pageTitle}}">
+          <h2 class="foot-head">{{copy.footer.pageTitle}}</h2>
+          <ul>
+            <li><a href="#uses">{{copy.footer.links.0}}</a></li>
+            <li><a href="#how">{{copy.footer.links.1}}</a></li>
+            <li><a href="#tap">{{copy.footer.links.2}}</a></li>
+            <li><a href="#contact">{{copy.footer.links.3}}</a></li>
+          </ul>
+        </nav>
+        <div class="foot-col">
+          <h2 class="foot-head">{{copy.footer.contactTitle}}</h2>
+          <ul>
+            <li><a href="{{config.emailHref}}">{{config.email}}</a></li>
+            <li><a href="{{config.instagramUrl}}">{{copy.contact.instagramLabel}}</a></li>
+          </ul>
+        </div>
+        <div class="foot-col foot-cta">
+          <h2 class="foot-head">{{copy.footer.ctaTitle}}</h2>
+          <p>{{copy.footer.ctaText}}</p>
+          <a class="btn btn-wax" data-ink-extra data-testid="cta-start" href="{{config.emailHref}}">{{copy.cta.start}}</a>
+        </div>
+      </div>
+      <figure class="art foot-scene"><svg data-art="footerScene" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"></svg></figure>
     </footer>
     <script type="module" src="./main.ts"></script>
   </body>
