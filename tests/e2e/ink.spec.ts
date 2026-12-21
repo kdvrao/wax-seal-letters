@@ -8,7 +8,7 @@ runLookContract('ink');
 
 test.beforeEach(async ({ page }, info) => webGLOnlyWhereNeeded(page, info.title));
 
-const POOL = ['IM Fell English', 'Reenie Beanie', 'La Belle Aurore'];
+const POOL = ['IM Fell English', 'Libre Caslon Text', 'Reenie Beanie', 'La Belle Aurore'];
 const label = looks.find((l) => l.id === 'ink')!.label;
 
 type Probe = { worst: number; anchors: number; first: number; last: number; order: string };
