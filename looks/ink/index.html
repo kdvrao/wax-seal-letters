@@ -4,9 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>[Business name] | Ink</title>
-    <script type="module" crossorigin src="/wax-seal-letters/assets/ink-B9VsGu-0.js"></script>
-    <link rel="modulepreload" crossorigin href="/wax-seal-letters/assets/tapdemo-D_Swp4xI.js">
-    <link rel="stylesheet" crossorigin href="/wax-seal-letters/assets/ink-DXnEK8Bz.css">
+    <meta name="description" content="A real letter, sealed in wax, that opens your note or wedding website when they tap the seal with a phone. Send us the words and the addresses. We make it and post it." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="[Business name]: Wax-sealed letters with a hidden NFC chip" />
+    <meta property="og:description" content="A real letter, sealed in wax, that opens your note or wedding website when they tap the seal with a phone. Send us the words and the addresses. We make it and post it." />
+    <meta property="og:url" content="https://kdvrao.github.io/wax-seal-letters/" />
+    <meta property="og:image" content="https://kdvrao.github.io/wax-seal-letters/share.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="module" crossorigin src="/wax-seal-letters/assets/ink-CHIcjmY-.js"></script>
+    <link rel="modulepreload" crossorigin href="/wax-seal-letters/assets/tapdemo-BpvPJG0S.js">
+    <link rel="stylesheet" crossorigin href="/wax-seal-letters/assets/ink-BtzilB9-.css">
     <link rel="stylesheet" crossorigin href="/wax-seal-letters/assets/400-BrhxZP-0.css">
   </head>
   <body>
@@ -22,39 +31,61 @@
     <main>
       <section data-testid="section-hero" class="hero">
         <div class="hero-text">
+          <p class="eyebrow" data-testid="hero-eyebrow" data-ink-extra>Wax-sealed letters with a hidden NFC chip</p>
           <h1>A letter you can hold, with a seal you can tap.</h1>
-          <p class="lede">We make finished letters sealed with wax. Under the wax sits a small NFC chip. Tap a phone to the seal and a page opens.</p>
+          <p class="lede">Send us your words and their address. We seal it in wax over a tiny chip and post it. One tap of a phone opens your page.</p>
+          <p class="cta-row" data-ink-extra>
+            <a class="btn btn-wax" data-testid="cta-start" href="mailto:email-goes-here@example.com?subject=A%20new%20letter&amp;body=Hello%2C%0A%0AThis%20is%20for%3A%20a%20wedding%20%2F%20a%20personal%20note%0AWhat%20it%20should%20open%20(my%20note%2C%20or%20a%20link)%3A%0AHow%20many%20letters%3A%0AWho%20they%20go%20to%20(names%20and%20postal%20addresses%2C%20or%20attach%20a%20list)%3A%0AAny%20wish%20for%20the%20seal%2C%20like%20an%20initial%3A%0AWhen%20they%20need%20to%20arrive%3A%0A%0AThank%20you">Start your letter</a>
+            <a class="more" href="#how">See how it works</a>
+          </p>
         </div>
         <figure class="art hero-envelope"><svg data-art="heroEnvelope" aria-hidden="true" focusable="false"></svg></figure>
         <figure class="art hero-nib"><svg data-art="heroNib" aria-hidden="true" focusable="false"></svg></figure>
       </section>
 
-      <section data-testid="section-how" class="how">
-        <div class="sec-head" data-reveal><h2>How it works</h2></div>
+      <section data-testid="section-uses" class="uses">
+        <div class="sec-head" data-reveal><h2>For your wedding, or one person</h2></div>
+        <div class="use-list">
+          <article data-testid="use" class="use use-weddings">
+            <figure class="art"><svg data-art="useRings" aria-hidden="true" focusable="false"></svg></figure>
+            <div class="use-text" data-reveal><h3>Weddings</h3><p>Invitations guests can hold and keep. A tap on the seal opens your wedding website.</p></div>
+          </article>
+          <article data-testid="use" class="use use-notes">
+            <figure class="art"><svg data-art="useNote" aria-hidden="true" focusable="false"></svg></figure>
+            <div class="use-text" data-reveal><h3>Personal notes</h3><p>For a friend, a parent or a partner. The seal stays whole while a tap opens your words.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section data-testid="section-how" class="how" id="how">
+        <div class="sec-head" data-reveal><h2>You send two things. We do the rest.</h2></div>
         <ol class="steps">
           <li data-testid="step" class="step step-write">
             <figure class="art"><svg data-art="stepWrite" aria-hidden="true" focusable="false"></svg></figure>
-            <div class="step-text" data-reveal><h3>Your words</h3><p>Send your note, or a link such as your wedding website.</p></div>
+            <div class="step-text" data-reveal><h3>Your words</h3><p>Your note, or your wedding website link.</p></div>
           </li>
           <li data-testid="step" class="step step-seal">
             <figure class="art"><svg data-art="stepSeal" aria-hidden="true" focusable="false"></svg></figure>
-            <div class="step-text" data-reveal><h3>Their address</h3><p>Tell us who it goes to and where. For a wedding, send your guest list.</p></div>
+            <div class="step-text" data-reveal><h3>Their address</h3><p>Who it’s for and where it goes. For a wedding, your guest list.</p></div>
           </li>
           <li data-testid="step" class="step step-send">
             <figure class="art"><svg data-art="stepSend" aria-hidden="true" focusable="false"></svg></figure>
-            <div class="step-text" data-reveal><h3>We make it</h3><p>We put your note or link on the chip and seal it in wax.</p></div>
+            <div class="step-text" data-reveal><h3>We make it</h3><p>We set your note or link on the chip and seal it under wax.</p></div>
           </li>
           <li data-testid="step" class="step step-tap">
             <figure class="art"><svg data-art="stepTap" aria-hidden="true" focusable="false"></svg></figure>
             <div class="step-text" data-reveal><h3>We post it</h3><p>It arrives at their door. They tap the seal and your page opens.</p></div>
           </li>
         </ol>
+        <p class="cta-row cta-after" data-reveal data-ink-extra>
+          <a class="btn btn-wax" data-testid="cta-start" href="mailto:email-goes-here@example.com?subject=A%20new%20letter&amp;body=Hello%2C%0A%0AThis%20is%20for%3A%20a%20wedding%20%2F%20a%20personal%20note%0AWhat%20it%20should%20open%20(my%20note%2C%20or%20a%20link)%3A%0AHow%20many%20letters%3A%0AWho%20they%20go%20to%20(names%20and%20postal%20addresses%2C%20or%20attach%20a%20list)%3A%0AAny%20wish%20for%20the%20seal%2C%20like%20an%20initial%3A%0AWhen%20they%20need%20to%20arrive%3A%0A%0AThank%20you">Start your letter</a>
+        </p>
       </section>
 
       <section data-testid="section-tap" class="tap">
         <div class="tap-head" data-reveal>
-          <h2>Tapping the seal</h2>
-          <p>Holding a phone near the seal wakes the chip. The chip holds a web address, and the phone opens it.</p>
+          <h2>One tap opens your page</h2>
+          <p>Hold a phone near the seal and your page opens. No app needed.</p>
         </div>
         <div data-testid="tap-demo" data-state="idle" class="demo">
           <div class="stage">
@@ -69,7 +100,7 @@
             </div>
           </div>
           <div class="demo-controls">
-            <p data-testid="demo-label" class="hand">Demonstration only. This is a simulated tap, not a real chip.</p>
+            <p data-testid="demo-label" class="hand">A simulated tap, for demonstration.</p>
             <div class="buttons">
               <button type="button" class="btn btn-wax" data-testid="tap-demo-trigger">Tap the seal</button>
               <button type="button" class="btn" data-testid="tap-demo-reset">Try again</button>
@@ -80,41 +111,27 @@
 
       <section data-testid="section-opens" class="opens">
         <div class="opens-head" data-reveal>
-          <h2>What opens</h2>
-          <p>It can be a page you already made. Or it can be a short note, shown as a letter you can turn over and look at from every side.</p>
+          <h2>Your page, or a letter they can turn</h2>
+          <p>A page you already have, like your wedding website, or a short note that opens as a letter they can turn over.</p>
         </div>
         <div class="opens-stage">
           <figure class="art frame"><svg data-art="opensFrame" aria-hidden="true" focusable="false"></svg></figure>
           <div data-testid="letter" class="letter-host"></div>
         </div>
         <div class="opens-after">
-          <p data-testid="example-label" class="hand">Example letter. The words are invented for this demonstration.</p>
-          <p class="hand hint">Drag to turn it. The arrow keys work too. Space turns it over.</p>
+          <p data-testid="example-label" class="hand">An example letter, with invented words.</p>
+          <p class="hand hint">Drag or use the arrow keys to turn it.</p>
           <button type="button" class="btn" data-testid="letter-flip">Turn it over</button>
-        </div>
-      </section>
-
-      <section data-testid="section-uses" class="uses">
-        <div class="sec-head" data-reveal><h2>Who sends them</h2></div>
-        <div class="use-list">
-          <article data-testid="use" class="use use-weddings">
-            <figure class="art"><svg data-art="useRings" aria-hidden="true" focusable="false"></svg></figure>
-            <div class="use-text" data-reveal><h3>Weddings</h3><p>An invitation, a thank-you, or a note for the day itself. The tap can open the details a guest needs.</p></div>
-          </article>
-          <article data-testid="use" class="use use-notes">
-            <figure class="art"><svg data-art="useNote" aria-hidden="true" focusable="false"></svg></figure>
-            <div class="use-text" data-reveal><h3>Personal notes</h3><p>A note to a friend, a parent or a partner. The seal stays shut until the reader opens it.</p></div>
-          </article>
         </div>
       </section>
 
       <section data-testid="section-contact" class="contact">
         <div class="contact-text" data-reveal>
-          <h2>Get in touch</h2>
-          <p>Ordering opens later. For now, email us your idea.</p>
-          <h3 class="needs-title">What we need from you</h3><ul class="needs" data-testid="contact-needs"><li>Your note, or your link.</li><li>Each recipient’s name and postal address.</li><li>Any wish for the seal, like an initial.</li></ul>
+          <h2>Tell us about your letter</h2>
+          <p>Email us your idea. We will reply with a price and a date.</p>
+          <h3 class="needs-title">What to send us</h3><ul class="needs" data-testid="contact-needs"><li>Your note, or your link.</li><li>Each recipient’s name and postal address.</li><li>Any wish for the seal, like an initial.</li></ul>
           <p class="links">
-            <a data-testid="contact-email" href="mailto:email-goes-here@example.com">Email us</a>
+            <a class="btn btn-wax" data-ink-extra data-testid="contact-email" href="mailto:email-goes-here@example.com?subject=A%20new%20letter&amp;body=Hello%2C%0A%0AThis%20is%20for%3A%20a%20wedding%20%2F%20a%20personal%20note%0AWhat%20it%20should%20open%20(my%20note%2C%20or%20a%20link)%3A%0AHow%20many%20letters%3A%0AWho%20they%20go%20to%20(names%20and%20postal%20addresses%2C%20or%20attach%20a%20list)%3A%0AAny%20wish%20for%20the%20seal%2C%20like%20an%20initial%3A%0AWhen%20they%20need%20to%20arrive%3A%0A%0AThank%20you">Start your letter</a>
             <a data-testid="contact-instagram" href="https://www.instagram.com/instagram-handle-here/">Instagram</a>
           </p>
         </div>
