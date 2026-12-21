@@ -40,10 +40,10 @@ export const content: Content = {
       'A real letter, sealed in wax, that opens your note or wedding website when they tap the seal with a phone. Send us the words and the addresses. We make it and post it.',
   },
   hero: {
-    eyebrow: 'Wax-sealed letters with a hidden NFC chip',
-    headline: 'A letter you can hold, with a seal you can tap.',
+    eyebrow: 'Wax-sealed letters for weddings and personal notes',
+    headline: 'A letter they’ll keep, with a seal that opens on their phone.',
     intro:
-      'Send us your words and their address. We seal it in wax over a tiny chip and post it. One tap of a phone opens your page.',
+      'Texts get scrolled past. Letters get kept. Send us your words and their address. We seal it over a hidden chip, post it, and one tap opens your note or wedding website.',
   },
   cta: { start: 'Start your letter', more: 'See how it works' },
   how: {
@@ -57,7 +57,7 @@ export const content: Content = {
   },
   tap: {
     title: 'One tap opens your page',
-    text: 'Hold a phone near the seal and your page opens. No app needed.',
+    text: 'Hold a phone to the seal. No app needed.',
     demoLabel: 'A simulated tap, for demonstration.',
     button: 'Tap the seal',
     reset: 'Try again',
