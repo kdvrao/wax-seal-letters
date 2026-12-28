@@ -3,7 +3,7 @@ import { defineConfig, type Plugin } from 'vite';
 import { resolve } from 'node:path';
 import { copyTokens } from './vite-plugins/copyTokens.ts';
 
-const ids = ['ink', 'desk', 'house', 'hybrid'] as const;
+const ids = ['street', 'ink', 'desk', 'house', 'hybrid'] as const;
 const root = process.cwd();
 
 function inputs(): Record<string, string> {
@@ -19,16 +19,16 @@ function inputs(): Record<string, string> {
   return out;
 }
 
-/** The chosen look (ink) is also the home page: its built page is copied to the site root. */
-function homeIsInk(): Plugin {
+/** The painted street is also the home page: its built page is copied to the site root. */
+function homeIsStreet(): Plugin {
   return {
-    name: 'home-is-ink',
+    name: 'home-is-street',
     generateBundle: {
       order: 'post',
       handler(_opts, bundle) {
-        const ink = bundle['looks/ink/index.html'];
-        if (!ink || ink.type !== 'asset') return;
-        this.emitFile({ type: 'asset', fileName: 'index.html', source: ink.source });
+        const home = bundle['looks/street/index.html'];
+        if (!home || home.type !== 'asset') return;
+        this.emitFile({ type: 'asset', fileName: 'index.html', source: home.source });
       },
     },
   };
@@ -36,7 +36,7 @@ function homeIsInk(): Plugin {
 
 export default defineConfig({
   base: '/wax-seal-letters/',
-  plugins: [copyTokens(), homeIsInk()],
+  plugins: [copyTokens(), homeIsStreet()],
   build: {
     outDir: process.env.OUT_DIR ?? 'dist',
     emptyOutDir: true,

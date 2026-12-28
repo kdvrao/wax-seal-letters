@@ -9,7 +9,7 @@ describe('copyTokens plugin', () => {
     expect(hook.order).toBe('pre');
   });
   it('replaces tokens', () => {
-    expect(hook.handler('<p>{{config.name}}</p>')).toBe('<p>[Business name]</p>');
+    expect(hook.handler('<p>{{config.name}}</p>')).toBe('<p>Seal &amp; Tell</p>');
   });
   it('throws on unknown tokens', () => {
     expect(() => hook.handler('{{nope}}')).toThrow('Unknown token: nope');

@@ -6,7 +6,7 @@ export interface SiteConfig {
 }
 
 export const siteConfig: SiteConfig = {
-  name: '[Business name]',
+  name: 'Seal & Tell',
   email: 'email-goes-here@example.com',
   instagramHandle: 'instagram-handle-here',
   showLookSwitcher: false,

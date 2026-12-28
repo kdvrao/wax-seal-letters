@@ -12,7 +12,9 @@ describe('config', () => {
   it('placeholders are obviously placeholders', () => {
     expect(siteConfig.email).toContain('example.com');
     expect(siteConfig.instagramHandle).toContain('-here');
-    expect(siteConfig.name).toContain('[');
+  });
+  it('the name is the one the owner chose', () => {
+    expect(siteConfig.name).toBe('Seal & Tell');
   });
   it('the switcher is off now that ink is chosen', () => {
     expect(siteConfig.showLookSwitcher).toBe(false);

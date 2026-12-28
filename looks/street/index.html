@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-look="street">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{config.name}}: a letter that opens twice</title>
+    <meta name="description" content="A real letter, sealed in wax. Tap the seal with a phone and your words open. Send us the words and the address; we make it and post it from the US." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="{{config.name}}: a letter that opens twice" />
+    <meta property="og:description" content="A real letter, sealed in wax. Tap the seal with a phone and your words open." />
+    <meta property="og:url" content="{{config.siteUrl}}" />
+    <meta property="og:image" content="{{config.shareImage}}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#c3d0d6" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the page</a>
+    <canvas id="street" aria-hidden="true"></canvas>
+    <header class="top">
+      <a class="mark" href="#main">{{config.name}}</a>
+      <a class="quiet" href="#how">How it works</a>
+    </header>
+
+    <main id="main">
+      <section class="hero" data-pose="hero">
+        <div class="hero-text">
+          <h1>A letter that opens twice</h1>
+          <p class="lede">Sealed in real wax. One tap of a phone opens your words.</p>
+          <p class="actions">
+            <a class="btn" href="{{config.emailHref}}">Start your letter</a>
+            <a class="quiet" href="#how">Watch one being made</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="reasons" id="reasons" aria-labelledby="reasons-title">
+        <div class="reasons-head" data-pose="street">
+          <h2 id="reasons-title">Five reasons to send one</h2>
+          <ul class="reason-links">
+            <li><a href="#thanks">A thank you</a></li>
+            <li><a href="#sorry">An apology</a></li>
+            <li><a href="#birthday">A birthday</a></li>
+            <li><a href="#love">A love note</a></li>
+            <li><a href="#wedding">A wedding</a></li>
+          </ul>
+        </div>
+
+        <article class="stop" id="thanks" data-pose="window" data-note="0">
+          <div class="card">
+            <h3>For a thank you, long overdue</h3>
+            <button type="button" class="tap" aria-expanded="false" aria-controls="note-0"><img src="./art/seal-r.webp" alt="" width="112" height="112" /><span>Tap the seal</span></button>
+            <div class="note" id="note-0" hidden><p>Dear Rosa,</p><p>You drove through the snow and never mentioned it again. I still think about it.</p><p>Thank you. Ellis</p></div>
+          </div>
+        </article>
+        <article class="stop flip" id="sorry" data-pose="window" data-note="1">
+          <div class="card">
+            <h3>For sorry, said properly</h3>
+            <button type="button" class="tap" aria-expanded="false" aria-controls="note-1"><img src="./art/seal-s.webp" alt="" width="112" height="112" /><span>Tap the seal</span></button>
+            <div class="note" id="note-1" hidden><p>Sam,</p><p>I was wrong, and slow to say it. Come over on Sunday. I’m making the soup you like.</p><p>Your brother</p></div>
+          </div>
+        </article>
+        <article class="stop" id="birthday" data-pose="window" data-note="2">
+          <div class="card">
+            <h3>For a birthday far from home</h3>
+            <button type="button" class="tap" aria-expanded="false" aria-controls="note-2"><img src="./art/seal-w.webp" alt="" width="112" height="112" /><span>Tap the seal</span></button>
+            <div class="note" id="note-2" hidden><p>Happy birthday, Wren!</p><p>You are seven. That is a very good number. Look under your pillow.</p><p>Love, Grandpa</p></div>
+          </div>
+        </article>
+        <article class="stop flip" id="love" data-pose="window" data-note="3">
+          <div class="card">
+            <h3>For the one you’d write to anyway</h3>
+            <button type="button" class="tap" aria-expanded="false" aria-controls="note-3"><img src="./art/seal-j.webp" alt="" width="112" height="112" /><span>Tap the seal</span></button>
+            <div class="note" id="note-3" hidden><p>My love,</p><p>Eleven years, and I still look for you first in every room.</p><p>Yours, J</p></div>
+          </div>
+        </article>
+        <article class="stop" id="wedding" data-pose="window" data-note="4">
+          <div class="card">
+            <h3>For your wedding day</h3>
+            <button type="button" class="tap" aria-expanded="false" aria-controls="note-4"><img src="./art/seal-a.webp" alt="" width="112" height="112" /><span>Tap the seal</span></button>
+            <div class="note note-site" id="note-4" hidden><p class="couple">Ana &amp; Theo</p><p>Saturday, June 12, four o’clock</p><p class="site-line">The seal can open your own wedding website, with the map and the RSVP.</p></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="how" id="how" data-pose="how">
+        <div class="how-stage">
+          <h2>You send the words.<br />We send the letter.</h2>
+          <ul class="how-steps">
+            <li class="how-step on">
+              <h3>Your note, or a link</h3>
+              <p>We put it on a tiny chip.</p>
+            </li>
+            <li class="how-step">
+              <h3>An initial for the seal</h3>
+              <p>We hide the chip in warm wax and press it.</p>
+              <label class="initial" for="initial">Try yours <input id="initial" type="text" maxlength="2" placeholder="S" autocomplete="off" autocapitalize="characters" spellcheck="false" /></label>
+            </li>
+            <li class="how-step">
+              <h3>Their name and address</h3>
+              <p>We stamp it and post it from the US.</p>
+            </li>
+          </ul>
+          <img class="how-still" src="./art/letter-still.webp" alt="A cream envelope closed with a dark red wax seal" width="1000" height="760" loading="lazy" />
+        </div>
+      </section>
+
+      <section class="letter" id="letter" data-pose="letter">
+        <div class="letter-text">
+          <h2>What opens on their phone</h2>
+          <p>Your note, as a letter they can hold up and turn over. No app.</p>
+          <button type="button" class="btn btn-line" data-letter-flip>Turn it over</button>
+          <p class="caption">An example note, with invented words.</p>
+        </div>
+        <div class="letter-host" data-testid="letter"></div>
+      </section>
+
+      <section class="end" id="end" data-pose="end">
+        <div class="end-text">
+          <h2>Who should hear from you?</h2>
+          <p>Email us the words and the address. We reply with a price and a date.</p>
+          <p class="actions"><a class="btn btn-cream" href="{{config.emailHref}}">Start your letter</a></p>
+        </div>
+        <footer class="foot">
+          <p class="mark">{{config.name}}</p>
+          <p><a href="{{config.emailHref}}">{{config.email}}</a></p>
+          <p><a href="{{config.instagramUrl}}">Instagram</a></p>
+          <p>Posted from the United States</p>
+        </footer>
+      </section>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
