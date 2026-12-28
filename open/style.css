@@ -1,0 +1,41 @@
+@import '../looks/street/base.css';
+
+html { background: var(--color-night); }
+body { min-height: 100svh; display: grid; grid-template-rows: 1fr auto; touch-action: pan-y; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.quiet { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+
+.gate { min-height: 100svh; box-sizing: border-box; padding: 6svh var(--gutter) 5rem; display: grid; align-content: space-between; justify-items: center; text-align: center; }
+.gate h1 { font-size: clamp(2.125rem, 4.4vw, 3.75rem); max-width: 18ch; }
+.gate form { width: min(100%, 24rem); display: grid; gap: var(--space-xs); }
+.gate label { font-weight: 500; }
+.gate input {
+  width: 100%; min-height: 3.5rem; padding: 0.5rem 0.875rem; border: 1px solid oklch(74% 0.04 55); border-radius: 2px; background: var(--color-night-glass);
+  color: var(--color-cream); font: 400 1.25rem/1.3 var(--font-body); text-align: center;
+}
+.wrong { color: oklch(86% 0.09 45); }
+.wrong:empty { display: none; }
+.btn[aria-busy='true'] { opacity: 0.7; cursor: progress; }
+.gate.gone { opacity: 0; pointer-events: none; transition: opacity 420ms var(--ease-out); }
+.no-street .host button { display: none; }
+.no-street .gate { align-content: center; gap: var(--space-lg); }
+#none { align-content: center; gap: var(--space-sm); }
+
+.read { padding: 0 var(--gutter); }
+.read h1:focus, .read article:focus { outline: none; }
+.host { height: min(84svh, 56rem); }
+.read .actions { justify-content: center; }
+.read article { width: min(100%, 38rem); margin-inline: auto; padding-block: var(--space-xl); display: grid; justify-items: center; gap: var(--space-md); }
+.paper {
+  width: 100%; padding: clamp(1.5rem, 6vw, 3.5rem); background: var(--color-note); color: var(--color-note-ink); box-shadow: 0 10px 14px -6px var(--color-shade);
+  font-family: var(--font-hand); font-size: clamp(1.5rem, 5vw, 1.875rem); line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.paper.plain { font-family: var(--font-body); font-size: 1.1875rem; line-height: 1.65; }
+@media (prefers-reduced-motion: no-preference) {
+  .read .host, .read .actions { animation: arrive 700ms var(--ease-out) both; }
+}
+@keyframes arrive { from { opacity: 0; } to { opacity: 1; } }
+
+footer { position: relative; z-index: 1; padding: var(--space-sm) var(--gutter); text-align: center; font-family: var(--font-display); font-size: 1.125rem; }
+footer a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
+.sealed footer { margin-top: -4.75rem; }

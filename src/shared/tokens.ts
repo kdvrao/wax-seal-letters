@@ -1,6 +1,6 @@
 import { siteConfig, emailHref, instagramUrl, siteUrl } from './config.ts';
 import { content } from './content.ts';
-import { looks, lookUrl } from './looks.ts';
+import { defaultBase, looks, lookUrl } from './looks.ts';
 
 function flatten(value: unknown, prefix: string, out: Record<string, string>): void {
   if (typeof value === 'string') {
@@ -21,6 +21,7 @@ export function tokenMap(base?: string): Record<string, string> {
   map['config.instagramHandle'] = siteConfig.instagramHandle;
   map['config.instagramUrl'] = instagramUrl();
   map['config.siteUrl'] = siteUrl;
+  map['config.startHref'] = `${base ?? defaultBase()}start/`;
   map['config.shareImage'] = `${siteUrl}share.png`;
   for (const l of looks) {
     map[`looks.${l.id}.label`] = l.label;

@@ -36,7 +36,7 @@ export function layoutNote(
   const maxW = W - 2 * margin;
   let result: NoteLayout | null = null;
 
-  for (let k = 0; k < 45; k++) {
+  for (let k = 0; k < 58; k++) {
     let px = style.note.fontSizePx * (1.5 - k * 0.022);
     // On ruled paper a line is one rule tall, so the type must stay smaller than the rule spacing.
     if (ruled) px = Math.min(px, ruled.spacingPx * 0.9);
@@ -46,8 +46,12 @@ export function layoutNote(
     const at = (n: number): number => first + n * step;
     const snap = (y: number): number => (ruled ? first + Math.ceil((y - first) / step - 1e-6) * step : y);
 
-    const bodyLines = wrapText((s) => measure(s, px), note.body, maxW);
-    const bodyStart = ruled ? 1 : 1.4;
+    // line breaks the writer made are kept
+    const bodyLines = note.body.split('\n').flatMap((t) => {
+      const wrapped = wrapText((s) => measure(s, px), t, maxW);
+      return wrapped.length ? wrapped : [''];
+    });
+    const bodyStart = !note.greeting ? 0 : ruled ? 1 : 1.4;
     const lines: NoteLine[] = [{ text: note.greeting, x: margin, y: at(0), kind: 'greeting' }];
     bodyLines.forEach((text, i) => lines.push({ text, x: margin, y: at(bodyStart + i), kind: 'body' }));
     const lastBase = at(bodyStart + bodyLines.length - 1);
@@ -64,7 +68,7 @@ export function layoutNote(
       fits =
         cy + rEff <= H - margin * 0.7 && margin + measure(note.signoff, px) < cx - rEff - W * 0.03;
     } else {
-      fits = signBase + px * 0.35 <= H - margin;
+      fits = signBase + px * 0.35 <= H - margin && measure(note.greeting, px) <= maxW && measure(note.signoff, px) <= maxW;
     }
     lines.push({ text: note.signoff, x: margin, y: signBase, kind: 'signoff' });
 

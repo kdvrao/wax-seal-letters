@@ -1,0 +1,31 @@
+@import '../looks/street/base.css';
+
+html { background: var(--color-night); }
+.top { color: var(--color-cream); --ring: var(--color-cream); }
+main { min-height: 100svh; max-width: calc(var(--wide) + var(--gutter) * 2); margin-inline: auto; padding: calc(7svh + 3.5rem) var(--gutter) 0; }
+.told { max-width: 44rem; display: grid; justify-items: start; gap: var(--space-sm); transition: opacity 900ms var(--ease-out); }
+.told h1 { font-size: clamp(2.25rem, 4.6vw, 4.25rem); line-height: 1.04; }
+.told p { max-width: 58ch; }
+.told .actions { max-width: none; }
+.hint { font-size: 0.9375rem; }
+.hint:empty { display: none; }
+.quiet { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+
+.way { margin: 0; padding: 0; list-style: none; display: flex; gap: var(--space-md); }
+.way li { padding-bottom: 0.3rem; border-bottom: 1px solid transparent; color: var(--color-cream-soft); }
+.way li[aria-current] { color: var(--color-cream); font-weight: 500; border-bottom-color: currentColor; }
+
+/* the words wait while the letter is carried down to the street */
+.leaving .told { opacity: 0; }
+
+dialog { width: min(100% - 2.5rem, 27rem); padding: var(--space-lg) var(--space-md); border: 0; border-radius: 2px; background: var(--color-note); color: var(--color-ink); --ring: var(--color-ink); }
+dialog h2 { font-size: 2rem; }
+dialog p { margin-top: var(--space-sm); }
+dialog::backdrop { background: oklch(12% 0.05 12 / 0.7); }
+
+.no-street main { background: var(--color-night); }
+@media (max-width: 52rem) {
+  main { padding-top: 5.5rem; }
+  .told { gap: var(--space-xs); }
+  .actions { gap: var(--space-2xs) var(--space-sm); }
+}

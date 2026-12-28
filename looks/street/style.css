@@ -3,89 +3,12 @@
  * paper: the sky itself · accent: sealing wax · display: Gilda Display · body: Hanken Grotesk · outlier: La Belle Aurore (notes only)
  * waive 80 · the client asked for a hand-drawn painted world and sent the reference · the street is the client's own brief
  */
-:root {
-  --color-ink: oklch(24% 0.06 8);
-  --color-ink-soft: oklch(35% 0.05 8);
-  --color-cream: oklch(95.5% 0.022 82);
-  --color-cream-soft: oklch(88% 0.028 72);
-  --color-wax: oklch(38% 0.145 20);
-  --color-wax-deep: oklch(31% 0.12 18);
-  --color-note: oklch(96% 0.02 85);
-  --color-note-ink: oklch(29% 0.05 285);
-  --color-night: oklch(17% 0.055 12);
-  --color-night-glass: oklch(17% 0.055 12 / 0.78);
-  --color-shade: oklch(12% 0.05 12 / 0.6);
-  --color-day: oklch(85% 0.018 225);
-  --font-display: "Gilda Display", "Iowan Old Style", "Palatino Linotype", serif;
-  --font-body: "Hanken Grotesk", "Segoe UI", sans-serif;
-  --font-hand: "La Belle Aurore", cursive;
-  --space-2xs: 0.375rem;
-  --space-xs: 0.625rem;
-  --space-sm: 1rem;
-  --space-md: 1.5rem;
-  --space-lg: 2.5rem;
-  --space-xl: 4rem;
-  --space-2xl: 6.5rem;
-  --space-3xl: 10rem;
-  --gutter: clamp(1.25rem, 5vw, 5rem);
-  --wide: 86rem;
-  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-*, *::before, *::after { box-sizing: border-box; }
-html, body { margin: 0; overflow-x: clip; }
-html { background: var(--color-day); -webkit-text-size-adjust: 100%; }
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-body {
-  color: var(--color-cream);
-  font-family: var(--font-body);
-  font-size: 1.0625rem;
-  line-height: 1.55;
-  font-synthesis: none;
-}
-h1, h2, h3, p, ul, figure { margin: 0; }
-ul { padding: 0; list-style: none; }
-h1, h2, h3 { font-family: var(--font-display); font-weight: 400; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
-h1 { font-size: clamp(2.75rem, 6.6vw, 6.25rem); line-height: 1.02; letter-spacing: -0.022em; }
-h2 { font-size: clamp(2.25rem, 4.6vw, 4.25rem); line-height: 1.06; letter-spacing: -0.018em; }
-h3 { font-size: clamp(1.75rem, 2.9vw, 2.75rem); line-height: 1.12; letter-spacing: -0.012em; }
-a { color: inherit; }
-img { display: block; max-width: 100%; }
-:focus-visible { outline: 2px solid var(--ring, var(--color-cream)); outline-offset: 4px; }
-[hidden] { display: none !important; }
-
-#street { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
-.no-street #street { display: none; }
-main { position: relative; z-index: 1; }
-.top, .hero, .skip { --ring: var(--color-ink); }
-
-.skip { position: absolute; left: var(--space-sm); top: -5rem; z-index: 5; background: var(--color-cream); color: var(--color-ink); padding: var(--space-xs) var(--space-sm); }
-.skip:focus { top: var(--space-sm); }
-
-.top {
-  position: absolute; z-index: 2; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center;
-  max-width: calc(var(--wide) + var(--gutter) * 2); margin-inline: auto; padding: var(--space-md) var(--gutter); color: var(--color-ink);
-}
-.mark { font-family: var(--font-display); font-size: 1.625rem; line-height: 1.2; letter-spacing: -0.01em; text-decoration: none; }
-.quiet { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.35em; transition: text-underline-offset 220ms var(--ease-out); }
-.quiet:hover { text-underline-offset: 0.55em; }
-
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0 1.75rem; border: 1px solid transparent; border-radius: 2px;
-  background: var(--color-wax); color: var(--color-cream); font: 500 1.0625rem/1 var(--font-body); text-decoration: none; white-space: nowrap; cursor: pointer;
-  transition: background-color 220ms var(--ease-out), color 220ms var(--ease-out), transform 220ms var(--ease-out);
-}
-.btn:hover { background: var(--color-wax-deep); }
-.btn:active { transform: translateY(1px) scale(0.985); }
-.btn-line { background: transparent; border-color: currentColor; }
-.btn-line:hover, .btn-cream { background: var(--color-cream); color: var(--color-ink); }
-.btn-cream:hover { background: var(--color-cream-soft); }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-md); }
-.caption { font-size: 0.9375rem; color: var(--color-cream); }
+@import './base.css';
 
 /* the opening: words in the sky, the street below */
 .hero { min-height: 100svh; padding: clamp(6.25rem, 13svh, 8.5rem) var(--gutter) 0; color: var(--color-ink); text-align: center; }
 .hero-text { max-width: 80rem; margin-inline: auto; display: grid; justify-items: center; gap: var(--space-sm); }
-.hero .lede { font-size: clamp(1.0625rem, 1.4vw, 1.25rem); max-width: 34rem; color: var(--color-ink-soft); }
+.hero .lede { font-size: clamp(1.0625rem, 1.4vw, 1.25rem); max-width: 48rem; text-wrap: balance; color: var(--color-ink-soft); }
 .hero .actions { justify-content: center; margin-top: var(--space-2xs); }
 
 

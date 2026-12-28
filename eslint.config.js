@@ -3,7 +3,7 @@ import tseslint from 'typescript-eslint';
 import globals from 'globals';
 
 export default tseslint.config(
-  { ignores: ['node_modules', 'dist', '.out', 'playwright-report', 'test-results', '.claude', '.factory'] },
+  { ignores: ['node_modules', 'dist', 'dist-app', '.wrangler', '.out', 'playwright-report', 'test-results', '.claude', '.factory'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

@@ -1,0 +1,5 @@
+# Practice values for this computer only. Copy this file to .dev.vars to run the shop locally.
+# The real ones are set in Cloudflare by the owner and never go in a file here.
+PRACTICE=1
+OWNER_PASSWORD=practice-desk
+SESSION_SECRET=practice-only-not-a-real-secret

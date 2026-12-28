@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <title>A letter for you</title>
+    <meta name="theme-color" content="#3a0d17" />
+  </head>
+  <body>
+    <canvas id="street" aria-hidden="true"></canvas>
+    <main>
+      <section class="gate" id="gate" hidden>
+        <h1>There’s a letter in here for you</h1>
+        <form novalidate autocomplete="off">
+          <label for="password">Type the three words from your card</label>
+          <input id="password" name="password" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="said" />
+          <p class="wrong" id="said" role="alert"></p>
+          <button class="btn btn-cream">Open the letter</button>
+        </form>
+      </section>
+      <section class="gate" id="none" hidden>
+        <h1>There’s no letter here</h1>
+        <p>Check the address on your card, or tap the seal again.</p>
+      </section>
+      <section class="read" id="read" hidden>
+        <h1 class="unseen" tabindex="-1">Your letter</h1>
+        <div class="host"></div>
+        <p class="actions"><button type="button" class="btn btn-line" id="flip">Turn it over</button><a class="quiet" href="#words">Read it larger</a></p>
+        <article id="words" tabindex="-1">
+          <div class="paper"></div>
+          <p><button type="button" class="quiet" id="plain" aria-pressed="false">Show it in plain type</button></p>
+        </article>
+      </section>
+    </main>
+    <footer><a href="{{looks.home.href}}">{{config.name}}</a></footer>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

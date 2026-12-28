@@ -15,5 +15,5 @@
     "noFallthroughCasesInSwitch": true,
     "resolveJsonModule": true
   },
-  "include": ["src", "looks", "dev", "tests", "vite-plugins", "scripts", "vite.config.ts", "playwright.config.ts"]
+  "include": ["src", "server", "start", "progress", "open", "orders", "looks", "dev", "tests", "vite-plugins", "scripts", "vite.config.ts", "playwright.config.ts"]
 }

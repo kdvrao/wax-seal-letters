@@ -5,6 +5,8 @@ import { copyTokens } from './vite-plugins/copyTokens.ts';
 
 const ids = ['street', 'ink', 'desk', 'house', 'hybrid'] as const;
 const root = process.cwd();
+/** The orders server serves the whole site from the top of its own address. Without it only the builder can be tried. */
+const shop = process.env.SITE_BASE === '/' ? ['start', 'progress', 'open', 'orders'] : ['start'];
 
 function inputs(): Record<string, string> {
   const only = process.env.SITE_ONLY?.trim();
@@ -15,6 +17,7 @@ function inputs(): Record<string, string> {
     if (!(ids as readonly string[]).includes(id)) throw new Error(`Unknown look in SITE_ONLY: ${id}`);
     out[id] = resolve(root, `looks/${id}/index.html`);
   }
+  if (!only || only.split(',').includes('street')) for (const page of shop) out[page] = resolve(root, `${page}/index.html`);
   if (process.env.WITH_DEV_PAGES === '1') out.letterTest = resolve(root, 'dev/letter-test/index.html');
   return out;
 }
@@ -35,7 +38,7 @@ function homeIsStreet(): Plugin {
 }
 
 export default defineConfig({
-  base: '/wax-seal-letters/',
+  base: process.env.SITE_BASE ?? '/wax-seal-letters/',
   plugins: [copyTokens(), homeIsStreet()],
   build: {
     outDir: process.env.OUT_DIR ?? 'dist',

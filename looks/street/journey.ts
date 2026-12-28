@@ -1,4 +1,5 @@
 import type { Pose, World } from './scene/world';
+import { views } from './views';
 
 type Kind = 'hero' | 'street' | 'window' | 'how' | 'letter' | 'end';
 
@@ -23,15 +24,7 @@ export function createJourney(world: World) {
   let vh = 1;
 
   function poseFor(kind: Kind, i: number): Pose {
-    const narrow = vw < 832;
-    const aspect = vw / vh;
-    const moon = narrow
-      ? { moonX: 0.37 * aspect, moonY: 0.43, moonR: 0.026 }
-      : { moonX: 0.3 * aspect, moonY: 0.32, moonR: 0.062 };
-    const base: Pose = { x: 0, y: 0, h: 5.8, sx: 0, sy: 0, dusk: 0, wine: 0, moon: 0, ...moon };
-    // wide screens see more street; never past where it ends
-    const wide = Math.min(narrow ? 7 : 6.9, 14.5 / aspect);
-    const street = { h: wide, y: wide * 0.5 - (narrow ? 0.42 : 0.5) };
+    const { narrow, aspect, wide, street, base, sky, end } = views(vw, vh);
     switch (kind) {
       case 'hero':
         return { ...base, ...street, x: narrow ? -1.2 : 0 };
@@ -44,11 +37,11 @@ export function createJourney(world: World) {
         return { ...base, x: w.x, y: w.y, h, sx: narrow ? 0 : side * 0.2, sy: narrow ? 0.19 : 0, dusk: 0.88 + i * 0.025 };
       }
       case 'how':
-        return { ...base, h: wide, y: 8.4, dusk: 1, wine: 0.85 };
+        return sky;
       case 'letter':
         return { ...base, h: wide, y: 9.6, dusk: 1, wine: 1 };
       case 'end':
-        return { ...base, ...street, h: wide * (narrow ? 1.12 : 1.06), y: street.y + (narrow ? -0.6 : -0.25), x: narrow ? 0.6 : 0, dusk: 1, wine: 1, moon: 1 };
+        return end;
     }
   }
 

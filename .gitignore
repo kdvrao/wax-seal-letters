@@ -1,5 +1,8 @@
 node_modules
 dist
+dist-app
+.wrangler
+.dev.vars
 .out
 playwright-report
 test-results

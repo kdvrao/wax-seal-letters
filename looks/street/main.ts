@@ -6,6 +6,7 @@ import '@fontsource/la-belle-aurore/400.css';
 import { content } from '../../src/shared/content';
 import { createLetter, disposeOnPageHide, webglAvailable } from '../../src/shared/letter';
 import { onReducedMotionChange, prefersReducedMotion } from '../../src/shared/motion';
+import { tidyInitials } from '../../src/shared/order';
 import { art } from './art';
 import { createJourney } from './journey';
 import { letterStyle } from './letterStyle';
@@ -125,18 +126,18 @@ function startStreet(el: HTMLCanvasElement): World {
     if (Math.abs(stop.getBoundingClientRect().top + stop.offsetHeight / 2 - vh / 2) < vh * 0.4) stop.querySelector<HTMLButtonElement>('.tap')?.click();
     else stop.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
   });
-  // an initial typed here goes on the seal, and into the email
+  // an initial typed here goes on the seal, and is waiting on the page where the letter is made
   const field = document.querySelector<HTMLInputElement>('#initial');
   field?.addEventListener('input', () => {
-    const text = [...field.value.toUpperCase()].filter((c) => /[\p{L}\p{N}]/u.test(c)).slice(0, 2).join('');
+    const text = tidyInitials(field.value);
     field.value = text;
-    world.setInitial(text);
+    world.dress({ initial: text });
+    try {
+      sessionStorage.setItem('seal', text);
+    } catch {
+      // private windows may refuse; the seal here still changes
+    }
     next();
-    const line = encodeURIComponent('like an initial:');
-    document.querySelectorAll<HTMLAnchorElement>('a[href^="mailto:"]').forEach((a) => {
-      a.dataset.plain ??= a.href;
-      a.href = text ? a.dataset.plain.replace(line, line + encodeURIComponent(` ${text}`)) : a.dataset.plain;
-    });
   });
   // bring the seal into view for anyone who reaches the field before it has been pressed
   field?.addEventListener('focus', () => {

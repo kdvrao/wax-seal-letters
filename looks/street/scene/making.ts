@@ -24,6 +24,7 @@ import {
 import { defaultLetterStyle, mergeStyle } from '../../../src/shared/letter/defaults';
 import { sampleClosed, sealOutline } from '../../../src/shared/letter/math';
 import { buildSeal } from '../../../src/shared/letter/seal';
+import { waxOf, type Address, type WaxId } from '../../../src/shared/order';
 import { plain, strokes } from './paint';
 import { line, outline, oval, paint, sheet } from './rooms';
 
@@ -32,13 +33,23 @@ import { line, outline, oval, paint, sheet } from './rooms';
  * over it and stamped, and the finished letter turns round to be addressed and posted.
  * Everything is a function of one number, so it runs backwards as well as forwards.
  */
+export interface Dress {
+  initial: string;
+  wax: WaxId;
+  /** The words, as they are typed. Null keeps the example. */
+  note: string | null;
+  to: Address | null;
+}
+
 export interface Making {
   readonly scene: Scene;
   readonly camera: PerspectiveCamera;
-  setInitial(text: string): void;
+  /** Changes the seal, the words or the address. Whatever is left out stays as it was. */
+  dress(d: Partial<Dress>): void;
   resize(aspect: number): void;
   /** progress 0 to 1; x and y are where the letter sits, as fractions of the screen from its middle. */
-  frame(o: { p: number; x: number; y: number; size: number; time: number; still: boolean; px: number; py: number }): void;
+  /** yaw turns the letter by hand; rise brings the words back out of a finished seal, 0 to 1. */
+  frame(o: { p: number; x: number; y: number; size: number; time: number; still: boolean; px: number; py: number; yaw?: number; rise?: number }): void;
   dispose(): void;
 }
 
@@ -80,7 +91,7 @@ const fragment = /* glsl */ `
   uniform float uHasMap, uTime, uGloss, uFade, uMorph, uScale, uGrain, uMarked;
   uniform sampler2D uMark;
   uniform vec2 uSheet;
-  uniform vec3 uBase, uShade, uLit, uShine;
+  uniform vec3 uBase, uShade, uLit, uShine, uMarkCol;
   varying vec2 vUv;
   varying vec3 vN;
   varying vec3 vObj;
@@ -114,7 +125,7 @@ const fragment = /* glsl */ `
       float on = texture2D(uMark, e).r;
       float under = texture2D(uMark, e + vec2(-0.035, 0.04)).r;
       c = mix(c, uBase * 0.42, smoothstep(0.35, 0.6, under) * (1.0 - smoothstep(0.35, 0.6, on)) * 0.85);
-      c = mix(c, vec3(0.86, 0.36, 0.34), smoothstep(0.35, 0.6, on + grain * 0.3) * 0.78);
+      c = mix(c, uMarkCol, smoothstep(0.35, 0.6, on + grain * 0.3) * 0.78);
     }
     vec3 h = normalize(l + normalize(vEye));
     float s = pow(max(dot(n, h), 0.0), 26.0) + 0.35 * pow(max(dot(n, normalize(vec3(0.7, 0.2, 0.55))), 0.0), 18.0);
@@ -202,12 +213,48 @@ function flapTexture(lining: boolean): CanvasTexture {
   return plain(new CanvasTexture(b.c), 8);
 }
 
-function drawNote(b: ReturnType<typeof sheet>): void {
+/** A painted sheet with nothing on it, kept so that typing only has to redraw the words. */
+function blankOf(b: ReturnType<typeof sheet>, base: string, light: string, dark: string, load: number): HTMLCanvasElement {
   const { c } = b;
   const all = new Path2D();
   all.rect(0, 0, c.width, c.height);
-  paint(b, all, '#f7ecd4', [0, 0, c.width, c.height], { light: '#fdf6e6', dark: '#eee0c4', angle: 0.05, load: 0.5 });
-  ['Dear Rosa,', 'You drove through', 'the snow and never', 'mentioned it again.', 'I still think of it.', 'Thank you.', 'Ellis'].forEach((l, i) => addHand(b, l, 66 + (i > 5 ? 330 : 0), 150 + i * 116, 74, '#2f2a4d'));
+  paint(b, all, base, [0, 0, c.width, c.height], { light, dark, angle: 0.05, load });
+  const copy = document.createElement('canvas');
+  copy.width = c.width;
+  copy.height = c.height;
+  (copy.getContext('2d') as CanvasRenderingContext2D).drawImage(c, 0, 0);
+  return copy;
+}
+
+const INK = '#2f2a4d';
+const EXAMPLE = 'Dear Rosa,\nYou drove through the snow and never mentioned it again. I still think of it. Thank you.\nEllis';
+
+/** Writes the words as large as the sheet allows. */
+function drawNote(b: ReturnType<typeof sheet>, blank: HTMLCanvasElement, text: string): void {
+  const { g, c } = b;
+  g.drawImage(blank, 0, 0);
+  const wide = c.width - 124;
+  const tall = c.height - 130;
+  const paragraphs = text.replace(/\n{3,}/g, '\n\n').split('\n');
+  let lines: string[] = [];
+  let size = 74;
+  for (; size > 15; size -= 2) {
+    g.font = `${size}px ${HAND}`;
+    lines = paragraphs.flatMap((t) => {
+      const got: string[] = [];
+      let now = '';
+      for (const word of t.split(/\s+/).filter(Boolean)) {
+        const next = now ? `${now} ${word}` : word;
+        if (now && g.measureText(next).width > wide) {
+          got.push(now);
+          now = word;
+        } else now = next;
+      }
+      return [...got, now];
+    });
+    if (lines.length * size * 1.5 <= tall && lines.every((l) => g.measureText(l).width <= wide)) break;
+  }
+  lines.forEach((l, i) => addHand(b, l, 62, 70 + size * 1.02 + i * size * 1.5, size, INK));
 }
 
 function chipTexture(): CanvasTexture {
@@ -231,19 +278,33 @@ function chipTexture(): CanvasTexture {
   return plain(new CanvasTexture(b.c), 8);
 }
 
-function drawFront(b: ReturnType<typeof sheet>): void {
-  const { c } = b;
-  const w = c.width;
-  const h = c.height;
-  const all = new Path2D();
-  all.rect(0, 0, w, h);
-  paint(b, all, CREAM, [0, 0, w, h], { light: LIGHT, dark: TAN, angle: 0.05, load: 0.7 });
-  addHand(b, 'Rosa', 430, 470, 190, '#2f2a4d');
-  // the rest of an address, in handwriting nobody can read
-  for (const [y, len, seed] of [[600, 560, 0], [708, 470, 2], [816, 330, 5]] as const) {
-    const pts: Array<[number, number]> = [];
-    for (let x = 0; x < len; x += 15) pts.push([436 + x, y + Math.sin(x * 0.19 + seed) * 17 * (0.55 + 0.45 * Math.sin(x * 0.043 + seed * 2)) + (x % 150 < 20 ? -26 : 0)]);
-    line(b, pts, '#2f2a4d', 7, 0.92);
+function drawFront(b: ReturnType<typeof sheet>, blank: HTMLCanvasElement, to: Address | null): void {
+  const { g } = b;
+  g.drawImage(blank, 0, 0);
+  if (!to) {
+    addHand(b, 'Rosa', 430, 470, 190, INK);
+    // the rest of an address, in handwriting nobody can read
+    for (const [y, len, seed] of [[600, 560, 0], [708, 470, 2], [816, 330, 5]] as const) {
+      const pts: Array<[number, number]> = [];
+      for (let x = 0; x < len; x += 15) pts.push([436 + x, y + Math.sin(x * 0.19 + seed) * 17 * (0.55 + 0.45 * Math.sin(x * 0.043 + seed * 2)) + (x % 150 < 20 ? -26 : 0)]);
+      line(b, pts, INK, 7, 0.92);
+    }
+    return;
+  }
+  const place = [to.city, [to.state, to.zip].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+  const rows = [to.line1, to.line2, place].filter(Boolean);
+  const fit = (t: string, most: number): number => {
+    g.font = `${most}px ${HAND}`;
+    return Math.min(most, (most * 900) / Math.max(1, g.measureText(t).width));
+  };
+  let y = rows.length > 2 ? 440 : 480;
+  if (to.name) addHand(b, to.name, 400, y, fit(to.name, 138), INK);
+  // one size for every line under the name, set by the longest
+  const small = Math.min(88, ...rows.map((t) => fit(t, 88)));
+  y += 130;
+  for (const t of rows) {
+    addHand(b, t, 404, y, small, INK);
+    y += 112;
   }
 }
 
@@ -380,6 +441,7 @@ export function createMaking(brush: Texture, shadow: Texture, first: string): Ma
           uGrain: { value: o.map ? 0.09 : 0.2 },
           uMark: { value: null },
           uMarked: { value: 0 },
+          uMarkCol: { value: vec('#db5c57') },
         },
       }),
     );
@@ -391,7 +453,8 @@ export function createMaking(brush: Texture, shadow: Texture, first: string): Ma
   // envelope: a slab, its two painted faces, and the flap on its hinge
   const side = material({ base: '#d9c49e' });
   const front = sheet(705, 1376, 944);
-  drawFront(front);
+  const frontBlank = blankOf(front, CREAM, LIGHT, TAN, 0.7);
+  drawFront(front, frontBlank, null);
   const frontTex = keep(plain(new CanvasTexture(front.c), 8));
   const slab = new Mesh(keep(new BoxGeometry(EW, EH, 0.03)), [side, side, side, side, material({ map: keep(backTexture()) }), material({ map: frontTex })]);
   letter.add(slab);
@@ -429,7 +492,8 @@ export function createMaking(brush: Texture, shadow: Texture, first: string): Ma
 
   // the words, which become the chip
   const note = sheet(708, 720, 960);
-  drawNote(note);
+  const noteBlank = blankOf(note, '#f7ecd4', '#fdf6e6', '#eee0c4', 0.5);
+  drawNote(note, noteBlank, EXAMPLE);
   const noteTex = keep(plain(new CanvasTexture(note.c), 8));
   const chipMat = material({ map: noteTex, map2: keep(chipTexture()), morph: 0, side: 2 });
   const chip = new Mesh(plane, chipMat);
@@ -437,7 +501,7 @@ export function createMaking(brush: Texture, shadow: Texture, first: string): Ma
   letter.add(chip);
 
   // wax
-  const waxLook: Look = { base: '#a3131f', shade: '#4b1a24', lit: '#ffd9cf', shine: '#ffd2c2', gloss: 0.92, scale: 2.1 };
+  const waxLook: Look = { ...waxOf('red'), gloss: 0.92, scale: 2.1 };
   const wax = material(waxLook);
   const dome = new Mesh(keep(domeGeometry()), wax);
   dome.renderOrder = 4;
@@ -479,6 +543,25 @@ export function createMaking(brush: Texture, shadow: Texture, first: string): Ma
     built.dispose();
   };
   setInitial(first);
+  const words: Pick<Dress, 'note' | 'to'> = { note: null, to: null };
+  const setWax = (id: WaxId): void => {
+    const w = waxOf(id);
+    for (const m of [wax, sealWax]) {
+      m.uniforms.uBase.value.copy(vec(w.base));
+      m.uniforms.uShade.value.copy(vec(w.shade));
+      m.uniforms.uLit.value.copy(vec(w.lit));
+      m.uniforms.uShine.value.copy(vec(w.shine));
+      m.uniforms.uMarkCol.value.copy(vec(w.mark));
+    }
+  };
+  const writeNote = (): void => {
+    drawNote(note, noteBlank, words.note ?? EXAMPLE);
+    noteTex.needsUpdate = true;
+  };
+  const writeFront = (): void => {
+    drawFront(front, frontBlank, words.to);
+    frontTex.needsUpdate = true;
+  };
 
   // the stamp: a brass head and a turned handle
   const press = new Group();
@@ -508,21 +591,30 @@ export function createMaking(brush: Texture, shadow: Texture, first: string): Ma
   postmark.renderOrder = 3;
 
   void document.fonts.load(`60px ${HAND}`).then(() => {
-    drawNote(note);
-    noteTex.needsUpdate = true;
-    drawFront(front);
-    frontTex.needsUpdate = true;
+    writeNote();
+    writeFront();
   });
 
   return {
     scene,
     camera,
-    setInitial,
+    dress(d) {
+      if (d.initial !== undefined) setInitial(d.initial);
+      if (d.wax) setWax(d.wax);
+      if (d.note !== undefined && d.note !== words.note) {
+        words.note = d.note;
+        writeNote();
+      }
+      if (d.to !== undefined) {
+        words.to = d.to;
+        writeFront();
+      }
+    },
     resize(aspect) {
       camera.aspect = aspect;
       camera.updateProjectionMatrix();
     },
-    frame({ p, x, y, size, time: t, still, px, py }) {
+    frame({ p, x, y, size, time: t, still, px, py, yaw = 0, rise = 0 }) {
       time.value = still ? 0 : t;
       const turn = ease(0.69, 0.82, p);
       const close = ease(0.44, 0.52, p) * (1 - ease(0.67, 0.74, p));
@@ -534,7 +626,7 @@ export function createMaking(brush: Texture, shadow: Texture, first: string): Ma
       letter.position.set(x * VIEW * camera.aspect, y * VIEW - open * 0.2 * s + float * 0.012 + close * 0.06, 0);
       letter.rotation.set(
         mix(-0.42, -0.2, turn) - close * 0.12 - py * 0.16 + float * 0.01,
-        turn * Math.PI + mix(0.24, 0.2, turn) + px * 0.3 + (still ? 0 : Math.sin(t * 0.55) * 0.03),
+        turn * Math.PI + yaw + mix(0.24, 0.2, turn) + px * 0.3 + (still ? 0 : Math.sin(t * 0.55) * 0.03),
         mix(0.07, 0.05, turn) * (1 - 2 * turn),
       );
       flap.rotation.x = -open * Math.PI * 0.86;
@@ -550,6 +642,30 @@ export function createMaking(brush: Texture, shadow: Texture, first: string): Ma
       chip.position.set(SPOT.x + lift * mix(0.12, 0.05, curl), mix(0.42, SPOT.y, land), TOP + 0.004 + lift * mix(0.46, 0.42, curl));
       chip.rotation.set(lift * 0.24 * (1 - curl), -0.12 * lift, (1 - curl) * -0.1 + Math.sin(curl * Math.PI) * 0.5 + land * 0.3);
       chip.visible = p < 0.58;
+      chipMat.uniforms.uFade.value = 1;
+      if (rise > 0) {
+        // the chip comes up out of the wax and unrolls into the words, while the envelope falls away behind them
+        const up = ease(0, 0.45, rise);
+        const un = ease(0.25, 0.85, rise);
+        const drift = ease(0.4, 1, rise) * 2.6;
+        letter.rotation.x *= 1 - un;
+        letter.rotation.y *= 1 - un;
+        letter.rotation.z *= 1 - un;
+        letter.position.y -= drift;
+        const z = TOP + 0.05 + up * 0.3 + un * 0.4;
+        const nearer = 1 - (z * s) / camera.position.z;
+        // it comes to rest where the letter that can be turned will take its place
+        const tall = (Math.min(0.765, 0.86 * camera.aspect * 1.4) * VIEW * nearer) / s;
+        chip.visible = true;
+        chipMat.uniforms.uFade.value = ease(0, 0.12, rise);
+        chipMat.uniforms.uMorph.value = 1 - un;
+        chipMat.uniforms.uSheet.value.set(mix(1, 0.72, un), 1);
+        chip.scale.set(mix(d, tall / 1.4, un), mix(d, tall, un), 1);
+        const rest = (0.08 * VIEW * nearer - letter.position.y) / s;
+        const seat = SPOT.y + (up * 0.12 + drift) / s;
+        chip.position.set(0, mix(seat, rest, un), z);
+        chip.rotation.set(0, 0, (1 - un) * 0.3 - Math.sin(un * Math.PI) * 0.35);
+      }
 
       // one drop falls, spreads and is pressed
       const fall = ease(0.35, 0.41, p);
@@ -578,7 +694,7 @@ export function createMaking(brush: Texture, shadow: Texture, first: string): Ma
       waxShade.position.set(SPOT.x + 0.035, SPOT.y - 0.045, TOP + 0.001);
       const ring = made ? 0.235 : p > 0.41 ? r : 0.14;
       waxShade.scale.set(ring * 3.1, ring * 3.1, 1);
-      (waxShade.material as ShaderMaterial).uniforms.uFade.value = (p > 0.41 ? 0.62 : 0.42 * land) * (turn < 0.5 ? 1 : 0);
+      (waxShade.material as ShaderMaterial).uniforms.uFade.value = (p > 0.41 ? 0.62 : 0.42 * land) * (Math.cos(letter.rotation.y) > 0 ? 1 : 0);
 
       // postage goes down with a tap, then the postmark
       const stick = ease(0.82, 0.86, p);

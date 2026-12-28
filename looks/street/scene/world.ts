@@ -27,7 +27,7 @@ import {
 import { mulberry32 } from '../../../src/shared/letter/math';
 import type { House } from './houses';
 import { createDelivery } from './delivery';
-import { createMaking, type Making } from './making';
+import { createMaking, type Dress, type Making } from './making';
 import { brushTile, LAMPS, makeSky, paintMaterial, plain, roomMaterial, skyMaterial, smokeMaterial } from './paint';
 import { paintRoom, treeTexture } from './rooms';
 import { figureTexture, FRAME_H, FRAME_W, FRAMES, glowTexture, groundTexture, hallTexture, lampTexture, leafTexture, letterTexture, moonTexture } from './sprites';
@@ -61,6 +61,8 @@ export interface Make {
   x: number;
   y: number;
   size: number;
+  yaw?: number;
+  rise?: number;
 }
 
 export interface World {
@@ -77,7 +79,10 @@ export interface World {
   hover(i: number): void;
   /** Shows the letter being made, or hides it. */
   make(at: Make | null): void;
-  setInitial(text: string): void;
+  /** Changes what the letter being made looks like: its wax, initials, words or address. */
+  dress(d: Partial<Dress>): void;
+  /** Where her letter is on screen, as fractions of it from the middle. */
+  hand(): { x: number; y: number };
   /** Paints the letter ahead of time, so nothing stutters when it is first seen. */
   prepare(): void;
   frame(seconds: number, still: boolean): void;
@@ -317,6 +322,8 @@ export function createWorld(canvas: HTMLCanvasElement, art: Art, sealText: strin
   };
 
   let x = -total / 2;
+  // a page with no houses is only sky and snow, and loads in a moment
+  const bare = art.houses.length === 0;
   art.houses.forEach((h, i) => {
     const w = widthOf(h);
     x += h.gap / 2;
@@ -328,18 +335,18 @@ export function createWorld(canvas: HTMLCanvasElement, art: Art, sealText: strin
   // the street carries on past the five houses, and a second row shows over the roofs in the mist
   let edgeR = x;
   let edgeL = -total / 2;
-  for (const [n, i] of [1, 3, 0, 2].entries()) {
+  for (const [n, i] of (bare ? [] : [1, 3, 0, 2]).entries()) {
     const w = widthOf(art.houses[i]);
     addHouse(i, edgeR + w / 2 - 0.05, -0.05 - n * 0.02, { story: false, haze: 0.06, scale: 1, flip: true, order: -7.1 - n * 0.1 });
     edgeR += w - 0.05;
   }
-  for (const [n, i] of [3, 1, 2, 0].entries()) {
+  for (const [n, i] of (bare ? [] : [3, 1, 2, 0]).entries()) {
     const w = widthOf(art.houses[i]);
     addHouse(i, edgeL - w / 2 + 0.05, -0.05 - n * 0.02, { story: false, haze: 0.06, scale: 1, flip: true, order: -7.1 - n * 0.1 });
     edgeL -= w - 0.05;
   }
   let bx = -13;
-  for (let n = 0; bx < 13; n++) {
+  for (let n = 0; !bare && bx < 13; n++) {
     const i = [2, 0, 3, 1][n % 4];
     const w = widthOf(art.houses[i]) * 1.22;
     addHouse(i, bx + w / 2, -4.2 + n * 0.01, { story: false, haze: 0.62, scale: 1.08 + 0.07 * Math.sin(n * 2.1), flip: n % 2 === 0, order: -9 + n * 0.01 });
@@ -366,7 +373,7 @@ export function createWorld(canvas: HTMLCanvasElement, art: Art, sealText: strin
   const lampGlows: Sprite[] = [];
   // between one front door and the next window, so neither is ever hidden; the kerb is nearer than the wall
   const lampXs = stories.map((st, i) => (st.doorX + 0.17 + (stories[i + 1] ? stories[i + 1].x - stories[i + 1].w / 2 : total / 2 + 0.1)) / 2 * 0.94);
-  for (let i = 0; i < LAMPS; i++) {
+  for (let i = 0; !bare && i < LAMPS; i++) {
     const m = new Mesh(plane, lampMat);
     m.scale.set(LAMP_H / 4, LAMP_H, 1);
     m.position.set(lampXs[i], LAMP_H / 2, KERB_Z);
@@ -456,7 +463,7 @@ export function createWorld(canvas: HTMLCanvasElement, art: Art, sealText: strin
   let making: Making | null = null;
   let make: Make | null = null;
   let makeP = 0;
-  let initial = sealText;
+  let dressed: Partial<Dress> = { initial: sealText };
 
   // ---- state ----------------------------------------------------------------------------------------------
   const pose: Pose = { x: 0, y: 2, h: 5, sx: 0, sy: 0, dusk: 0, wine: 0, moon: 0, moonX: 0, moonY: 0.18, moonR: 0.2 };
@@ -476,7 +483,8 @@ export function createWorld(canvas: HTMLCanvasElement, art: Art, sealText: strin
 
   function prepare(): void {
     if (making) return;
-    making = createMaking(brush, glow, initial);
+    making = createMaking(brush, glow, dressed.initial || sealText);
+    making.dress(dressed);
     making.resize(aspect);
     making.frame({ p: 0.6, x: 0, y: 0, size: 1, time: 0, still: true, px: 0, py: 0 });
     renderer.compile(making.scene, making.camera);
@@ -508,9 +516,14 @@ export function createWorld(canvas: HTMLCanvasElement, art: Art, sealText: strin
       if (at && !make) makeP = at.p;
       make = at;
     },
-    setInitial(text) {
-      initial = text || sealText;
-      making?.setInitial(initial);
+    dress(d) {
+      const next = d.initial === '' ? { ...d, initial: sealText } : d;
+      dressed = { ...dressed, ...next };
+      making?.dress(next);
+    },
+    hand() {
+      const at = new Vector3(figure.position.x + 0.12, 0.42, figure.position.z).project(camera);
+      return { x: at.x / 2, y: at.y / 2 };
     },
     prepare,
     resize(w, h, ratio) {
@@ -617,7 +630,7 @@ export function createWorld(canvas: HTMLCanvasElement, art: Art, sealText: strin
       if (make) {
         if (!making) prepare();
         makeP += (make.p - makeP) * (still ? 1 : 1 - Math.exp(-dt * 9));
-        making?.frame({ p: makeP, x: make.x, y: make.y, size: make.size, time: seconds, still, px: ptrNow.x, py: ptrNow.y });
+        making?.frame({ p: makeP, x: make.x, y: make.y, size: make.size, time: seconds, still, px: ptrNow.x, py: ptrNow.y, yaw: make.yaw, rise: make.rise });
         renderer.clearDepth();
         if (making) renderer.render(making.scene, making.camera);
       }

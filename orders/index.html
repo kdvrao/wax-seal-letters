@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Orders | {{config.name}}</title>
+    <meta name="theme-color" content="#f3ecdd" />
+  </head>
+  <body>
+    <header>
+      <p class="mark">{{config.name}}</p>
+      <button type="button" class="quiet" id="out" hidden>Sign out</button>
+    </header>
+    <main>
+      <form id="in" hidden>
+        <h1>Your orders</h1>
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" />
+        <button class="btn">Sign in</button>
+        <p class="said" id="in-said" role="alert"></p>
+      </form>
+      <div id="desk" hidden>
+        <div class="head">
+          <h1>Orders</h1>
+          <div class="tabs" role="group" aria-label="Show">
+            <button type="button" data-tab="paid">To make</button>
+            <button type="button" data-tab="making">Making</button>
+            <button type="button" data-tab="posted">Posted</button>
+            <button type="button" data-tab="refunded">Refunded</button>
+          </div>
+        </div>
+        <p id="practice" hidden>These are practice orders. No money has moved.</p>
+        <p class="said" id="said" role="status"></p>
+        <div id="list"></div>
+      </div>
+    </main>
+    <dialog id="sure" aria-labelledby="sure-title">
+      <h2 id="sure-title"></h2>
+      <p id="sure-text"></p>
+      <p class="acts"><button type="button" class="btn" id="yes"></button><button type="button" class="quiet" id="no">Go back</button></p>
+    </dialog>
+    <div id="card" aria-hidden="true"></div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
