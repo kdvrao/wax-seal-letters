@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Make your letter | Seal &amp; Tell</title>
+    <meta name="description" content="Choose the wax, write the words and tell us where it goes. We seal it by hand and post it from the US." />
+    <meta name="theme-color" content="#3a0d17" />
+    <script type="module" crossorigin src="/wax-seal-letters/assets/start-CL17ZVOn.js"></script>
+    <link rel="modulepreload" crossorigin href="/wax-seal-letters/assets/letter-BfeZVEgo.js">
+    <link rel="modulepreload" crossorigin href="/wax-seal-letters/assets/world-qvWeab9B.js">
+    <link rel="stylesheet" crossorigin href="/wax-seal-letters/assets/world-Bjbvi2Ds.css">
+    <link rel="stylesheet" crossorigin href="/wax-seal-letters/assets/start-Dn96xpDN.css">
+    <link rel="stylesheet" crossorigin href="/wax-seal-letters/assets/400-BrhxZP-0.css">
+  </head>
+  <body>
+    <a class="skip" href="#desk">Skip to your letter</a>
+    <canvas id="street" aria-hidden="true"></canvas>
+    <header class="top">
+      <a class="mark" href="/wax-seal-letters/">Seal &amp; Tell</a>
+      <nav aria-label="Your letter">
+        <ol class="steps">
+          <li><button type="button" data-go="seal">The seal</button></li>
+          <li><button type="button" data-go="words">The words</button></li>
+          <li><button type="button" data-go="address">The address</button></li>
+          <li><button type="button" data-go="check">Check</button></li>
+        </ol>
+      </nav>
+    </header>
+
+    <main id="desk">
+      <form class="panel" novalidate autocomplete="off">
+        <section data-step="seal">
+          <h1 tabindex="-1">Choose the seal</h1>
+          <p id="soon" hidden>Ordering isn’t open yet. You can still try making one.</p>
+          <p>We hide a tiny chip in the wax. It opens your words when they tap it with a phone.</p>
+          <fieldset class="waxes">
+            <legend>Wax</legend>
+            <div class="wax-row"></div>
+          </fieldset>
+          <div class="field">
+            <label for="initials">Initials</label>
+            <input id="initials" name="initials" class="big" type="text" maxlength="4" placeholder="S" autocapitalize="characters" spellcheck="false" aria-describedby="initials-hint" />
+            <p class="hint" id="initials-hint">One or two. Yours, theirs, or one of each.</p>
+          </div>
+          <p class="next"><button class="btn btn-cream">Next: the words</button></p>
+          <p class="hint"><span data-price>$28</span> for one letter, US postage included. Sending more than one? <a href="mailto:email-goes-here@example.com?subject=A%20new%20letter&amp;body=Hello%2C%0A%0AThis%20is%20for%3A%20a%20wedding%20%2F%20a%20personal%20note%0AWhat%20it%20should%20open%20(my%20note%2C%20or%20a%20link)%3A%0AHow%20many%20letters%3A%0AWho%20they%20go%20to%20(names%20and%20postal%20addresses%2C%20or%20attach%20a%20list)%3A%0AAny%20wish%20for%20the%20seal%2C%20like%20an%20initial%3A%0AWhen%20they%20need%20to%20arrive%3A%0A%0AThank%20you">Email us</a>.</p>
+        </section>
+
+        <section data-step="words" hidden>
+          <h1 tabindex="-1">What should it say?</h1>
+          <fieldset class="kinds">
+            <legend class="unseen">What opens when they tap</legend>
+            <label><input type="radio" name="kind" value="note" checked /><span>Write a note</span></label>
+            <label><input type="radio" name="kind" value="link" /><span>Use a link</span></label>
+          </fieldset>
+          <div class="field" data-kind="note">
+            <label for="note">Your note</label>
+            <textarea id="note" name="note" rows="9" spellcheck="true" placeholder="Dear Rosa," aria-describedby="note-hint note-left"></textarea>
+            <p class="hint"><span id="note-hint">It opens with a password, printed on the card inside. We read each note before we seal it.</span> <span id="note-left" role="status"></span></p>
+          </div>
+          <div class="field" data-kind="link" hidden>
+            <label for="link">Web address</label>
+            <input id="link" name="link" type="text" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="ana-and-theo.com" aria-describedby="link-hint" />
+            <p class="hint" id="link-hint">Your wedding site, a video, a playlist. It opens straight away, with no password.</p>
+          </div>
+          <p class="next"><button class="btn btn-cream">Next: the address</button><button type="button" class="quiet" data-go="seal">Back</button></p>
+        </section>
+
+        <section data-step="address" hidden>
+          <h1 tabindex="-1">Where is it going?</h1>
+          <div class="grid">
+            <div class="field all"><label for="name">Their name</label><input id="name" name="name" type="text" maxlength="60" /></div>
+            <div class="field all"><label for="line1">Street address</label><input id="line1" name="line1" type="text" maxlength="80" /></div>
+            <div class="field all"><label for="line2">Apartment or unit <span class="soft">(if there is one)</span></label><input id="line2" name="line2" type="text" maxlength="80" /></div>
+            <div class="field all"><label for="city">City</label><input id="city" name="city" type="text" maxlength="60" /></div>
+            <div class="field"><label for="state">State</label><select id="state" name="state"><option value="">Choose</option></select></div>
+            <div class="field"><label for="zip">ZIP code</label><input id="zip" name="zip" type="text" inputmode="numeric" maxlength="10" /></div>
+          </div>
+          <p class="hint">US addresses only for now. Your name is not on the envelope, so it stays a surprise.</p>
+          <p class="next"><button class="btn btn-cream">Next: check it</button><button type="button" class="quiet" data-go="words">Back</button></p>
+        </section>
+
+        <section data-step="check" hidden>
+          <h1 tabindex="-1">Here’s your letter</h1>
+          <dl class="sum">
+            <div><dt>Seal</dt><dd data-sum="seal"></dd><dd><button type="button" class="quiet" data-go="seal" aria-label="Change the seal">Change</button></dd></div>
+            <div><dt data-sum="kind"></dt><dd data-sum="words"></dd><dd><button type="button" class="quiet" data-go="words" aria-label="Change the words">Change</button></dd></div>
+            <div><dt>To</dt><dd data-sum="to"></dd><dd><button type="button" class="quiet" data-go="address" aria-label="Change the address">Change</button></dd></div>
+          </dl>
+          <p>Posted within 7 days. You can cancel for a full refund until we start making it. If it arrives broken or the tap doesn’t work, we make you a new one free.</p>
+          <p class="next"><button class="btn btn-cream" id="pay">Pay <span data-price>$28</span></button><button type="button" class="quiet" id="flip">Turn it over</button></p>
+          <p class="hint" id="shop-note" hidden></p>
+          <p class="trouble" id="trouble" role="alert"></p>
+        </section>
+      </form>
+    </main>
+  </body>
+</html>
